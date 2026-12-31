@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Minha Bíblia católica</title>
+<meta name="referrer" content="no-referrer">
 <meta name="claude:search" content="Guia para ler a Bíblia católica inteira, 73 livros e 1.334 capítulos, para iniciantes. Abre com a oração ao Espírito Santo e traz gravuras bíblicas. A pessoa vê o próximo capítulo, lê uma explicação simples, abre o texto, tira dúvidas e marca como lido. Uma rosácea de vitral se ilumina conforme os livros avançam. Plano de leitura, tracker, reading plan.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -89,7 +90,7 @@ button:disabled{opacity:.5;cursor:default}
 <button class="cheio" id="onde">Ir para onde parei</button>
 </section></div>
 <div class="lado"><svg id="rosa" viewBox="0 0 400 400" role="img" aria-label="Rosácea com 73 vidros, um por livro da Bíblia"></svg>
-<p id="cont"></p><p>Cada vidro é um livro e vai ganhando cor conforme você lê.</p>
+<p id="cont"></p><p id="nuv" role="status" style="font-size:16px" hidden></p><p>Cada vidro é um livro e vai ganhando cor conforme você lê.</p>
 <p><label for="ritmo">Meu ritmo </label><select id="ritmo"><option value="1">1 capítulo por dia</option><option value="2">2 capítulos por dia</option><option value="4">4 capítulos por dia</option></select></p><p id="prev"></p></div>
 </div></header>
 
@@ -107,7 +108,7 @@ button:disabled{opacity:.5;cursor:default}
 </style>
 <section class="band"><div class="in"><h2>Todos os 73 livros</h2><p>Esta é a ordem que facilita entender: Jesus primeiro, depois a história desde o começo. Toque num livro para escolher um capítulo.</p><div id="lista"></div></div></section>
 
-<section class="band leva"><style>.leva{background:#1b2a7a;color:#fff}.leva form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.leva input{flex:1 1 220px;font:17px "Alegreya Sans",sans-serif;padding:11px;border:1px solid #fff;border-radius:6px;background:#fff;color:#171a38}</style><div class="in"><h2>Levar meu progresso para outro aparelho</h2><p id="lt">Copie o código aqui, mande para você mesmo e cole no outro aparelho. Ele leva os capítulos lidos, não as anotações.</p><button id="cop">Copiar meu progresso</button><form id="col"><input id="cod" aria-label="Código do progresso" placeholder="Cole aqui o que você copiou" autocomplete="off"><button>Usar</button></form><p id="ls" role="status" style="margin-top:10px"></p></div></section>
+<section class="band leva"><style>.leva{background:#1b2a7a;color:#fff}.leva form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.leva input{flex:1 1 220px;font:17px "Alegreya Sans",sans-serif;padding:11px;border:1px solid #fff;border-radius:6px;background:#fff;color:#171a38}</style><div class="in"><h2 id="leh">Levar meu progresso para outro aparelho</h2><p id="lt">Copie o código aqui, mande para você mesmo e cole no outro aparelho. Ele leva os capítulos lidos, não as anotações.</p><button id="cop">Copiar meu progresso</button><form id="col"><input id="cod" aria-label="Código do progresso" placeholder="Cole aqui o que você copiou" autocomplete="off"><button>Usar</button></form><p id="ls" role="status" style="margin-top:10px"></p></div></section>
 
 <style>.fim{background:var(--soft)}.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}.duas ul{padding-left:20px;margin:0}.duas li{margin-bottom:8px}</style>
 <section class="band fim"><div class="in duas">
@@ -532,9 +533,26 @@ let S={},cur=0,col=null,sample=null,ult=null,ctl=null;
 try{S=JSON.parse(localStorage.biblia90)||{}}catch(e){}
 const get=k=>{try{return localStorage[k]||''}catch(e){return''}},sav=(k,v)=>{try{localStorage[k]=v}catch(e){}};
 const ok=i=>!!S[D[i].id]?.done,q={};
+/* Progresso entre aparelhos (site no GitHub). A chave pessoal fica so no aparelho e no link pessoal; nunca neste arquivo. */
+const SITE=!window.claude,NUVEM='https://rmyivjymcapamvsipxxc.supabase.co/rest/v1/rpc/sincronizar',PUB='sb_publishable_CsLKsJoJ-hiTbswk7YOTPA_L8TEVH0I';
+let chave=SITE?get('biblia-chave'):'',pend={},ocup=false,denovo=false,tmS=0;try{pend=JSON.parse(get('biblia-pend'))||{}}catch(e){}
+const guarda=()=>sav('biblia-pend',JSON.stringify(pend)),agenda=()=>{clearTimeout(tmS);tmS=setTimeout(sinc,500)};
+const nuv=(t,mau)=>{$('nuv').hidden=!chave&&!mau;$('nuv').textContent=t};
+const sinc=async()=>{if(!chave)return;if(ocup){denovo=true;return}ocup=true;denovo=false;const k=chave,env=Object.keys(pend).filter(i=>S[i]).map(i=>({id:i,done:!!S[i].done,note:String(S[i].note||'').slice(0,5000),t:S[i].t||1}));
+try{const c=new AbortController(),lim=setTimeout(()=>c.abort(),15000);let r;try{r=await fetch(NUVEM,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({chave:k,mudancas:env}),signal:c.signal})}finally{clearTimeout(lim)}
+const j=await r.json().catch(()=>null);
+if(r.ok&&Array.isArray(j)){const was=next();env.forEach(e=>{if((S[e.id]?.t||1)==e.t)delete pend[e.id]});guarda();
+let mudou=false;j.forEach(v=>{if(ix[v.id]!==undefined&&(v.t||0)>(S[v.id]?.t||0)){S[v.id]={done:!!v.done,note:String(v.note||''),t:v.t};mudou=true}});
+if(mudou){sav('biblia90',JSON.stringify(S));if(cur==was&&document.activeElement!==$('nota'))cur=next();paint()}
+nuv('Progresso salvo e igual em todos os seus aparelhos.')}
+else if(j?.message=='chave invalida'){chave='';sav('biblia-chave','');nuv('Este link pessoal não é válido. Abra de novo o link que você recebeu.',1);modo()}
+else nuv('Não consegui salvar na nuvem agora. Está guardado neste aparelho e vou tentar de novo.')}
+catch(e){nuv('Sem conexão. Está guardado neste aparelho e vou tentar de novo.')}
+ocup=false;if(denovo)agenda()};
+const liga=k=>{chave=k;sav('biblia-chave',k);Object.keys(S).forEach(i=>pend[i]=1);guarda();nuv('Conectando...');modo();sinc()};
 const next=(f=0)=>{for(let i=f;i<D.length;i++)if(!ok(i))return i;const i=D.findIndex((d,j)=>!ok(j));return i<0?D.length-1:i};
 const nome=d=>d.b.n=='Salmos'?'Salmo '+d.c:d.b.n+' '+d.c;
-const push=id=>{if(!col)return;q[id]=(q[id]||Promise.resolve()).then(()=>col.doc(id).set({...S[id]})).catch(()=>{})};
+const push=id=>{if(chave){pend[id]=1;guarda();agenda();return}if(!col)return;q[id]=(q[id]||Promise.resolve()).then(()=>col.doc(id).set({...S[id]})).catch(()=>{})};
 const put=(id,o)=>{S[id]={done:false,note:"",...S[id],...o,t:Date.now()};sav('biblia90',JSON.stringify(S))};
 const lidos=b=>{let n=0;for(let i=b.d;i<b.d+b.q;i++)n+=ok(i);return n};
 {let h='';const p=(a,x)=>(200+x*Math.sin(a)).toFixed(1)+' '+(200-x*Math.cos(a)).toFixed(1);
@@ -586,16 +604,24 @@ const reza=v=>{$('oracao').hidden=!v;$('tudo').hidden=v;scrollTo(0,0)};
 $('amem').onclick=()=>{sav('biblia-oracao',hoje());reza(false)};$('rezar').onclick=()=>reza(true);
 $('fig').onclick=()=>{const g=$('gr'),s=$('fig');g.children[0].src=s.firstElementChild.src;g.children[0].alt=g.children[1].textContent=s.lastElementChild.textContent;g.children[1].textContent+=', gravura de Gustave Doré';g.showModal()};
 $('gr').onclick=e=>{if(e.target.tagName!='IMG')$('gr').close()};
-const SITE=!window.claude;if(SITE){$('fora').hidden=false;$('lt').textContent='Copie o link aqui, mande para você mesmo e abra no outro aparelho. Ele leva os capítulos lidos, não as anotações.'}
+if(SITE)$('fora').hidden=false;
+const modo=()=>{if(!SITE)return;$('leh').textContent=chave?'Ler em outro aparelho':'Levar meu progresso para outro aparelho';$('cop').textContent=chave?'Copiar meu link pessoal':'Copiar meu progresso';$('col').hidden=!!chave;
+$('lt').textContent=chave?'Copie seu link pessoal, mande para você mesmo e abra no outro aparelho. Ele continua de onde você parou, com as anotações. Não passe esse link a ninguém: quem tiver o link vê e muda seu progresso.':'Cole aqui o seu link pessoal para ligar os aparelhos. Ou copie o progresso, mande para você mesmo e abra no outro aparelho: assim vão só os capítulos lidos.'};modo();
 const cod=()=>{const a=new Uint8Array(Math.ceil(D.length/8));D.forEach((d,i)=>{if(ok(i))a[i>>3]|=1<<(i&7)});return 'b1-'+btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const usa=t=>{const x=/b1-([\w-]{200,240})/.exec(t);if(!x)return -1;let s;try{s=atob(x[1].replace(/-/g,'+').replace(/_/g,'/'))}catch(e){return -1}if(s.length!=Math.ceil(D.length/8))return -1;let n=0;D.forEach((d,i)=>{if(s.charCodeAt(i>>3)>>(i&7)&1&&!ok(i)){put(d.id,{done:true});push(d.id);n++}});cur=next();paint();return n};
-const msg=n=>$('ls').textContent=n<0?'Não reconheci esse código. Copie de novo no outro aparelho.':n?`Pronto. ${n} ${n==1?'capítulo novo marcado':'capítulos novos marcados'} como lidos.`.replace(/marcado como lidos/,'marcado como lido'):'Este aparelho já estava em dia.';
-$('cop').onclick=async()=>{const t=(SITE?location.href.split('#')[0]+'#':'')+cod();try{await navigator.clipboard.writeText(t);$('ls').textContent='Copiado. Agora mande para você mesmo e use no outro aparelho.'}catch(e){$('cod').value=t;$('cod').select();$('ls').textContent='Copie o texto que apareceu na caixa.'}};
+const usa=t=>{const kk=/#?k-([a-z0-9]{28})(?![a-z0-9])/.exec(t);if(SITE&&kk){liga(kk[1]);return -2}const x=/b1-([\w-]{200,240})/.exec(t);if(!x)return -1;let s;try{s=atob(x[1].replace(/-/g,'+').replace(/_/g,'/'))}catch(e){return -1}if(s.length!=Math.ceil(D.length/8))return -1;let n=0;D.forEach((d,i)=>{if(s.charCodeAt(i>>3)>>(i&7)&1&&!ok(i)){put(d.id,{done:true});push(d.id);n++}});cur=next();paint();return n};
+const msg=n=>$('ls').textContent=n==-2?'Aparelho ligado ao seu progresso.':n<0?'Não reconheci esse código. Copie de novo no outro aparelho.':n?`Pronto. ${n} ${n==1?'capítulo novo marcado':'capítulos novos marcados'} como lidos.`.replace(/marcado como lidos/,'marcado como lido'):'Este aparelho já estava em dia.';
+$('cop').onclick=async()=>{const t=(SITE?location.href.split('#')[0]+'#':'')+(chave?'k-'+chave:cod());try{await navigator.clipboard.writeText(t);$('ls').textContent='Copiado. Agora mande para você mesmo e use no outro aparelho.'}catch(e){$('cod').value=t;$('cod').select();$('ls').textContent='Copie o texto que apareceu na caixa.'}};
 $('col').onsubmit=e=>{e.preventDefault();msg(usa($('cod').value));$('cod').value=''};
 cur=next();paint();reza(get('biblia-oracao')!=hoje());
 let dia=hoje();const vira=()=>{if(document.visibilityState=='visible'&&hoje()!=dia){dia=hoje();save();if(get('biblia-oracao')!=dia){if($('gr').open)$('gr').close();reza(true)}}};
 document.addEventListener('visibilitychange',vira);addEventListener('pageshow',vira);addEventListener('focus',vira);
-if(location.hash.startsWith('#b1-')){msg(usa(location.hash));history.replaceState(null,'',location.pathname)}
+/* No iPhone o icone da tela inicial tem memoria propria, entao o link pessoal precisa continuar no endereco. */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+const chega=()=>{const h=location.hash;if(!/^#(b1|k)-/.test(h))return false;const k=h.startsWith('#k-');msg(usa(h));if(!(k&&IOS))history.replaceState(null,'',location.pathname);return k};
+if(!chega()&&chave){nuv('Conectando...');sinc()}
+addEventListener('hashchange',chega);addEventListener('online',sinc);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')sinc();else if(chave){save();sinc()}});
+setInterval(()=>{if(document.visibilityState=='visible')sinc()},60000);
 (async()=>{try{sample=await claude.use('sample');if(sample){$('ia').hidden=false;$('hf').textContent='4. Terminou?'}}catch(e){}})();
 (async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
 const c=db.collection('data/users/'+id);let first=true;
