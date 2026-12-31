@@ -71,7 +71,7 @@ button:disabled{opacity:.5;cursor:default}
 .topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:16px}.topo h1{margin:0!important}
 </style>
 <header class="band hero"><div class="in">
-<div><div class="topo"><h1>Minha Bíblia católica</h1><button id="rezar">Rezar antes de ler</button></div>
+<div><div class="topo"><h1>Minha Bíblia católica</h1><div class="bts"><button id="rezar">Rezar antes de ler</button><button id="bconta" hidden>Entrar</button></div></div>
 <div id="aviso" role="status" hidden><span></span><button id="desf">Desfazer</button></div>
 <section id="card">
 <button id="fig" aria-label="Ampliar a gravura"><img alt=""><span></span></button>
@@ -108,13 +108,27 @@ button:disabled{opacity:.5;cursor:default}
 </style>
 <section class="band"><div class="in"><h2>Todos os 73 livros</h2><p>Esta é a ordem que facilita entender: Jesus primeiro, depois a história desde o começo. Toque num livro para escolher um capítulo.</p><div id="lista"></div></div></section>
 
-<section class="band leva"><style>.leva{background:#1b2a7a;color:#fff}.leva form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.leva input{flex:1 1 220px;font:17px "Alegreya Sans",sans-serif;padding:11px;border:1px solid #fff;border-radius:6px;background:#fff;color:#171a38}</style><div class="in"><h2 id="leh">Levar meu progresso para outro aparelho</h2><p id="lt">Copie o código aqui, mande para você mesmo e cole no outro aparelho. Ele leva os capítulos lidos, não as anotações.</p><button id="cop">Copiar meu progresso</button><form id="col"><input id="cod" aria-label="Código do progresso" placeholder="Cole aqui o que você copiou" autocomplete="off"><button>Usar</button></form><p id="ls" role="status" style="margin-top:10px"></p></div></section>
+<section class="band leva"><style>.leva{background:#1b2a7a;color:#fff}.leva form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.leva input{flex:1 1 220px;font:17px "Alegreya Sans",sans-serif;padding:11px;border:1px solid #fff;border-radius:6px;background:#fff;color:#171a38}</style><div class="in" id="leva"><h2 id="leh">Levar meu progresso para outro aparelho</h2><p id="lt">Copie o código aqui, mande para você mesmo e cole no outro aparelho. Ele leva os capítulos lidos, não as anotações.</p><button id="cop">Copiar meu progresso</button><form id="col"><input id="cod" aria-label="Código do progresso" placeholder="Cole aqui o que você copiou" autocomplete="off"><button>Usar</button></form><p id="ls" role="status" style="margin-top:10px"></p></div></section>
 
 <style>.fim{background:var(--soft)}.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}.duas ul{padding-left:20px;margin:0}.duas li{margin-bottom:8px}</style>
 <section class="band fim"><div class="in duas">
 <div><h2>Como ler</h2><ul><li>Comece pela oração ao Espírito Santo.</li><li>Leia devagar e guarde uma frase.</li><li>Responda a Deus com suas palavras.</li><li>Fique um minuto em silêncio.</li></ul></div>
 <div><h2>Bom saber</h2><ul><li>Pode usar sua Bíblia de papel e marcar aqui.</li><li>Os Salmos seguem a numeração da Ave-Maria: “O Senhor é meu pastor” é o 22. No site, use só o texto, porque os comentários abaixo dos salmos podem tratar de outro número.</li><li>As explicações ajudam, mas podem errar. Dúvida de fé séria? Converse com o padre ou a catequese.</li><li>As imagens são gravuras de Gustave Doré (1832-1883), em domínio público.</li></ul></div>
 </div></section>
+<style>.bts{display:flex;flex-wrap:wrap;gap:8px}#bconta{background:#ffd873;border-color:#ffd873;color:#3b0a14}
+#dc{border:0;border-radius:8px;padding:22px;width:min(94vw,440px);background:#fff;color:#171a38;color-scheme:light}#dc::backdrop{background:#000a}
+#dc h2{font-size:28px}#dc h3{margin:22px 0 6px}#dc label{display:block;font-weight:700;margin-top:12px}#dc input{width:100%;font:17px "Alegreya Sans",sans-serif;padding:11px;border:1px solid #8c92b5;border-radius:6px;background:#fff;color:#171a38}
+#dc button{width:100%;margin-top:10px}#dc .p{background:#1b2a7a;border-color:#1b2a7a;color:#fff}#dc .m{font-size:15px;color:#545a7d;margin:4px 0 0}#dc .x{color:#b3122f}#dc details{margin-top:16px}#dc summary{cursor:pointer;font-weight:700;min-height:44px;padding:9px 0}
+#dav{min-height:1.5em;font-weight:700;margin:12px 0 0}</style>
+<dialog id="dc" aria-labelledby="dct"><h2 id="dct"></h2>
+<form id="fe"><label for="eu">Usuário</label><input id="eu" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="es">Senha</label><input id="es" type="password" autocomplete="current-password" required><button class="p">Entrar</button><button type="button" id="irc">Tenho um convite. Criar conta</button><p class="m">Esqueceu a senha? Peça uma nova a quem convidou você.</p></form>
+<form id="fc" hidden><label for="cc">Código do convite</label><input id="cc" autocomplete="off" autocapitalize="none" spellcheck="false" required><label for="cu">Escolha um usuário</label><input id="cu" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" required><p class="m">De 3 a 20 letras sem acento ou números. Pode usar ponto. Exemplo: maria.silva</p><label for="cs">Escolha uma senha</label><input id="cs" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><label for="cs2">Repita a senha</label><input id="cs2" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><p class="m">Pelo menos 8 caracteres. Não use a mesma senha do seu e-mail ou do banco.</p><p class="m">Guardamos o usuário, os capítulos lidos e as anotações. Outros leitores não veem nada disso, mas quem administra o site tem acesso técnico ao banco de dados.</p><button class="p">Criar minha conta</button><button type="button" id="ire">Já tenho conta. Entrar</button></form>
+<div id="pc" hidden><p>Entre com este usuário em qualquer celular ou computador para continuar de onde parou.</p>
+<div id="adm" hidden><h3>Convidar um amigo</h3><p class="m" id="cr"></p><button class="p" id="cv">Copiar convite para enviar</button><details><summary>Um amigo esqueceu a senha</summary><form id="fr"><label for="ru">Usuário do amigo</label><input id="ru" autocomplete="off" autocapitalize="none" spellcheck="false" required><button>Gerar senha nova</button></form></details></div>
+<details><summary>Trocar minha senha</summary><form id="ft"><input hidden autocomplete="username" id="tu"><label for="ts">Senha nova</label><input id="ts" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><button>Trocar senha</button></form></details>
+<details><summary>Apagar minha conta</summary><p class="m">Apaga o usuário, os capítulos lidos e as anotações. Não dá para desfazer.</p><form id="fa"><label for="au">Para confirmar, digite seu usuário</label><input id="au" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="x">Apagar para sempre</button></form></details>
+<button id="sair">Sair deste aparelho</button></div>
+<p id="dav" role="status"></p><button id="dx">Fechar</button></dialog>
 <dialog id="gr" aria-label="Gravura ampliada"><img alt=""><p></p><button>Fechar</button></dialog>
 </main>
 
@@ -534,13 +548,20 @@ try{S=JSON.parse(localStorage.biblia90)||{}}catch(e){}
 const get=k=>{try{return localStorage[k]||''}catch(e){return''}},sav=(k,v)=>{try{localStorage[k]=v}catch(e){}};
 const ok=i=>!!S[D[i].id]?.done,q={};
 /* Progresso entre aparelhos (site no GitHub). A chave pessoal fica so no aparelho e no link pessoal; nunca neste arquivo. */
-const SITE=!window.claude,NUVEM='https://rmyivjymcapamvsipxxc.supabase.co/rest/v1/rpc/sincronizar',PUB='sb_publishable_CsLKsJoJ-hiTbswk7YOTPA_L8TEVH0I';
-let chave=SITE?get('biblia-chave'):'',pend={},ocup=false,denovo=false,tmS=0;try{pend=JSON.parse(get('biblia-pend'))||{}}catch(e){}
+const SITE=!window.claude,BASE='https://rmyivjymcapamvsipxxc.supabase.co',PUB='sb_publishable_CsLKsJoJ-hiTbswk7YOTPA_L8TEVH0I';
+let chave=SITE?get('biblia-chave'):'',pend={},ocup=false,denovo=false,tmS=0,conta=null,ren=null;try{conta=SITE&&JSON.parse(get('biblia-conta'))||null}catch(e){}try{pend=JSON.parse(get('biblia-pend'))||{}}catch(e){}
 const guarda=()=>sav('biblia-pend',JSON.stringify(pend)),agenda=()=>{clearTimeout(tmS);tmS=setTimeout(sinc,500)};
-const nuv=(t,mau)=>{$('nuv').hidden=!chave&&!mau;$('nuv').textContent=t};
-const sinc=async()=>{if(!chave)return;if(ocup){denovo=true;return}ocup=true;denovo=false;const k=chave,env=Object.keys(pend).filter(i=>S[i]).map(i=>({id:i,done:!!S[i].done,note:String(S[i].note||'').slice(0,5000),t:S[i].t||1}));
-try{const c=new AbortController(),lim=setTimeout(()=>c.abort(),15000);let r;try{r=await fetch(NUVEM,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({chave:k,mudancas:env}),signal:c.signal})}finally{clearTimeout(lim)}
-const j=await r.json().catch(()=>null);
+const nuv=(t,mau)=>{$('nuv').hidden=!conta&&!chave&&!mau;$('nuv').textContent=t};
+const pede=async(url,corpo,tk,met='POST')=>{const c=new AbortController(),lim=setTimeout(()=>c.abort(),20000);try{const r=await fetch(BASE+url,{method:met,headers:{apikey:PUB,'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify(corpo),signal:c.signal});return{ok:r.ok,st:r.status,j:await r.json().catch(()=>null)}}finally{clearTimeout(lim)}};
+const poe=(j,extra)=>{conta={...conta,...extra,id:j.user?.id||conta?.id,at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};sav('biblia-conta',JSON.stringify(conta))};
+/* Devolve a sessao valida; renova quando vence. null = precisa entrar de novo. */
+const tok=async()=>{if(!conta)return null;if(conta.exp-60000>Date.now())return conta.at;
+if(!ren)ren=(async()=>{const eu=conta.id;try{const g=JSON.parse(get('biblia-conta'));if(g?.id==eu&&g.exp-60000>Date.now()){conta=g;return g.at}}catch(e){}
+const r=await pede('/auth/v1/token?grant_type=refresh_token',{refresh_token:conta.rt});if(conta?.id!=eu)return null;if(r.ok){poe(r.j);return conta.at}
+if(r.st==400||r.st==401||r.st==403){conta=null;sav('biblia-conta','');modo();nuv('Sua entrada venceu. Toque em Entrar para voltar a salvar na nuvem.',1);return null}throw new Error('rede')})().finally(()=>ren=null);return ren};
+const sinc=async()=>{if(!conta&&!chave)return;if(ocup){denovo=true;return}ocup=true;denovo=false;const k=chave,dono=conta?.id,env=Object.keys(pend).filter(i=>S[i]).map(i=>({id:i,done:!!S[i].done,note:String(S[i].note||'').slice(0,5000),t:S[i].t||1}));
+try{let r;if(dono){const t=await tok();if(!t){ocup=false;return}r=await pede('/rest/v1/rpc/sincronizar_conta',{mudancas:env},t)}else r=await pede('/rest/v1/rpc/sincronizar',{chave:k,mudancas:env});
+const j=r.j;if(conta?.id!=dono||chave!=k){ocup=false;agenda();return}
 if(r.ok&&Array.isArray(j)){const was=next();env.forEach(e=>{if((S[e.id]?.t||1)==e.t)delete pend[e.id]});guarda();
 let mudou=false;j.forEach(v=>{if(ix[v.id]!==undefined&&(v.t||0)>(S[v.id]?.t||0)){S[v.id]={done:!!v.done,note:String(v.note||''),t:v.t};mudou=true}});
 if(mudou){sav('biblia90',JSON.stringify(S));if(cur==was&&document.activeElement!==$('nota'))cur=next();paint()}
@@ -549,10 +570,10 @@ else if(j?.message=='chave invalida'){chave='';sav('biblia-chave','');nuv('Este 
 else nuv('Não consegui salvar na nuvem agora. Está guardado neste aparelho e vou tentar de novo.')}
 catch(e){nuv('Sem conexão. Está guardado neste aparelho e vou tentar de novo.')}
 ocup=false;if(denovo)agenda()};
-const liga=k=>{chave=k;sav('biblia-chave',k);Object.keys(S).forEach(i=>pend[i]=1);guarda();nuv('Conectando...');modo();sinc()};
+const liga=k=>{if(conta)return;chave=k;sav('biblia-chave',k);Object.keys(S).forEach(i=>pend[i]=1);guarda();nuv('Conectando...');modo();sinc()};
 const next=(f=0)=>{for(let i=f;i<D.length;i++)if(!ok(i))return i;const i=D.findIndex((d,j)=>!ok(j));return i<0?D.length-1:i};
 const nome=d=>d.b.n=='Salmos'?'Salmo '+d.c:d.b.n+' '+d.c;
-const push=id=>{if(chave){pend[id]=1;guarda();agenda();return}if(!col)return;q[id]=(q[id]||Promise.resolve()).then(()=>col.doc(id).set({...S[id]})).catch(()=>{})};
+const push=id=>{if(conta||chave){pend[id]=1;guarda();agenda();return}if(!col)return;q[id]=(q[id]||Promise.resolve()).then(()=>col.doc(id).set({...S[id]})).catch(()=>{})};
 const put=(id,o)=>{S[id]={done:false,note:"",...S[id],...o,t:Date.now()};sav('biblia90',JSON.stringify(S))};
 const lidos=b=>{let n=0;for(let i=b.d;i<b.d+b.q;i++)n+=ok(i);return n};
 {let h='';const p=(a,x)=>(200+x*Math.sin(a)).toFixed(1)+' '+(200-x*Math.cos(a)).toFixed(1);
@@ -601,26 +622,52 @@ if(ctl==c){ctl=null;$('exp').disabled=false}};
 $('exp').onclick=()=>ask('');$('duv').onsubmit=e=>{e.preventDefault();const v=$('perg').value.trim();if(v&&!ctl)ask(v)};
 const hoje=()=>new Date().toLocaleDateString('sv');
 const reza=v=>{$('oracao').hidden=!v;$('tudo').hidden=v;scrollTo(0,0)};
-$('amem').onclick=()=>{sav('biblia-oracao',hoje());reza(false)};$('rezar').onclick=()=>reza(true);
+$('amem').onclick=()=>{sav('biblia-oracao',hoje());reza(false);if(SITE&&!conta&&get('biblia-convite'))convida()};$('rezar').onclick=()=>reza(true);
 $('fig').onclick=()=>{const g=$('gr'),s=$('fig');g.children[0].src=s.firstElementChild.src;g.children[0].alt=g.children[1].textContent=s.lastElementChild.textContent;g.children[1].textContent+=', gravura de Gustave Doré';g.showModal()};
 $('gr').onclick=e=>{if(e.target.tagName!='IMG')$('gr').close()};
 if(SITE)$('fora').hidden=false;
-const modo=()=>{if(!SITE)return;$('leh').textContent=chave?'Ler em outro aparelho':'Levar meu progresso para outro aparelho';$('cop').textContent=chave?'Copiar meu link pessoal':'Copiar meu progresso';$('col').hidden=!!chave;
+const modo=()=>{if(!SITE)return;$('bconta').hidden=false;$('bconta').textContent=conta?conta.u:'Entrar';$('leva').parentElement.hidden=!!conta;$('leh').textContent=chave?'Ler em outro aparelho':'Levar meu progresso para outro aparelho';$('cop').textContent=chave?'Copiar meu link pessoal':'Copiar meu progresso';$('col').hidden=!!chave;
 $('lt').textContent=chave?'Copie seu link pessoal, mande para você mesmo e abra no outro aparelho. Ele continua de onde você parou, com as anotações. Não passe esse link a ninguém: quem tiver o link vê e muda seu progresso.':'Cole aqui o seu link pessoal para ligar os aparelhos. Ou copie o progresso, mande para você mesmo e abra no outro aparelho: assim vão só os capítulos lidos.'};modo();
 const cod=()=>{const a=new Uint8Array(Math.ceil(D.length/8));D.forEach((d,i)=>{if(ok(i))a[i>>3]|=1<<(i&7)});return 'b1-'+btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const usa=t=>{const kk=/#?k-([a-z0-9]{28})(?![a-z0-9])/.exec(t);if(SITE&&kk){liga(kk[1]);return -2}const x=/b1-([\w-]{200,240})/.exec(t);if(!x)return -1;let s;try{s=atob(x[1].replace(/-/g,'+').replace(/_/g,'/'))}catch(e){return -1}if(s.length!=Math.ceil(D.length/8))return -1;let n=0;D.forEach((d,i)=>{if(s.charCodeAt(i>>3)>>(i&7)&1&&!ok(i)){put(d.id,{done:true});push(d.id);n++}});cur=next();paint();return n};
-const msg=n=>$('ls').textContent=n==-2?'Aparelho ligado ao seu progresso.':n<0?'Não reconheci esse código. Copie de novo no outro aparelho.':n?`Pronto. ${n} ${n==1?'capítulo novo marcado':'capítulos novos marcados'} como lidos.`.replace(/marcado como lidos/,'marcado como lido'):'Este aparelho já estava em dia.';
+const usa=t=>{const kk=/#?k-([a-z0-9]{28})(?![a-z0-9])/.exec(t);if(SITE&&kk){if(conta)return -3;liga(kk[1]);return -2}const x=/b1-([\w-]{200,240})/.exec(t);if(!x)return -1;let s;try{s=atob(x[1].replace(/-/g,'+').replace(/_/g,'/'))}catch(e){return -1}if(s.length!=Math.ceil(D.length/8))return -1;let n=0;D.forEach((d,i)=>{if(s.charCodeAt(i>>3)>>(i&7)&1&&!ok(i)){put(d.id,{done:true});push(d.id);n++}});cur=next();paint();return n};
+const msg=n=>$('ls').textContent=n==-2?'Aparelho ligado ao seu progresso.':n==-3?'Você já entrou com seu usuário. O link antigo não é mais necessário.':n<0?'Não reconheci esse código. Copie de novo no outro aparelho.':n?`Pronto. ${n} ${n==1?'capítulo novo marcado':'capítulos novos marcados'} como lidos.`.replace(/marcado como lidos/,'marcado como lido'):'Este aparelho já estava em dia.';
 $('cop').onclick=async()=>{const t=(SITE?location.href.split('#')[0]+'#':'')+(chave?'k-'+chave:cod());try{await navigator.clipboard.writeText(t);$('ls').textContent='Copiado. Agora mande para você mesmo e use no outro aparelho.'}catch(e){$('cod').value=t;$('cod').select();$('ls').textContent='Copie o texto que apareceu na caixa.'}};
 $('col').onsubmit=e=>{e.preventDefault();msg(usa($('cod').value));$('cod').value=''};
+/* Contas */
+const dav=(t,ruim)=>{$('dav').textContent=t;$('dav').style.color=ruim?'#b3122f':'#1f6b3d'};
+const tela=q=>{$('fe').hidden=q!='fe';$('fc').hidden=q!='fc';$('pc').hidden=q!='pc';dav('');$('dct').textContent=q=='fe'?'Entrar':q=='fc'?'Criar conta':'Olá, '+conta.u;
+if(q=='pc'){$('tu').value=conta.u;$('adm').hidden=!conta.adm;$('cv').hidden=!conta.conv;$('cr').textContent=conta.conv?`Este convite ainda serve para ${conta.rest} ${conta.rest==1?'pessoa':'pessoas'}.`:'Não há convites disponíveis.'}if(!$('dc').open)$('dc').showModal()};
+const convida=async()=>{$('cc').value=get('biblia-convite');tela('fc');try{const r=await pede('/functions/v1/conta',{acao:'convite',convite:$('cc').value});if(r.ok&&!r.j.valido){sav('biblia-convite','');dav('Este convite não vale mais. Peça outro a quem convidou você.',1)}else if(r.ok)dav('Convite válido. Falta só escolher usuário e senha.')}catch(e){}};
+const limpa=()=>{S={};pend={};try{Object.keys(localStorage).filter(k=>/^biblia(90|-exp-|-pend|-dono)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}$('nota').value='';$('aviso').hidden=true;cur=next()};
+const NET='Não consegui conectar agora. Verifique a internet e tente de novo.';
+const ocupa=async(f,fn)=>{const b=[...f.querySelectorAll('button')];b.forEach(x=>x.disabled=true);dav('Um momento...');try{await fn()}catch(e){dav(NET,1)}b.forEach(x=>x.disabled=false)};
+const quem=async()=>{const t=await tok(),eu=conta?.id;if(!t)return;const r=await pede('/rest/v1/rpc/minha_conta',{},t);if(r.ok&&r.j&&conta?.id==eu){conta={...conta,u:r.j.usuario,adm:r.j.admin,conv:r.j.convite,rest:r.j.restam};sav('biblia-conta',JSON.stringify(conta));modo()}};
+const entra=async(u,p)=>{u=u.trim().toLowerCase();const r=await pede('/auth/v1/token?grant_type=password',{email:u+'@edvieir.github.io',password:p});
+if(!r.ok){dav(r.st==429?'Muitas tentativas. Espere alguns minutos.':r.st<500?'Usuário ou senha incorretos.':NET,1);return false}
+save();const ant=get('biblia-dono');if(ant&&ant!=r.j.user.id)limpa();conta=null;poe(r.j,{u});sav('biblia-dono',conta.id);chave='';sav('biblia-chave','');sav('biblia-convite','');Object.keys(S).forEach(i=>pend[i]=1);guarda();modo();paint();nuv('Conectando...');agenda();await quem().catch(()=>{});return true};
+$('bconta').onclick=()=>{if(conta){tela('pc');quem().then(()=>conta&&$('dc').open&&!$('pc').hidden&&!$('dav').textContent&&tela('pc')).catch(()=>{})}else tela(get('biblia-convite')?'fc':'fe');if(!conta)$('cc').value=get('biblia-convite')};
+$('irc').onclick=()=>tela('fc');$('ire').onclick=()=>tela('fe');$('dx').onclick=()=>$('dc').close();$('dc').onclose=()=>document.querySelectorAll('#dc input[type=password]').forEach(i=>i.value='');
+$('fe').onsubmit=e=>{e.preventDefault();ocupa($('fe'),async()=>{if(await entra($('eu').value,$('es').value)){$('dc').close();scrollTo(0,0)}})};
+$('fc').onsubmit=e=>{e.preventDefault();const u=$('cu').value.trim().toLowerCase(),p=$('cs').value;if(!/^[a-z0-9]+([._-][a-z0-9]+)*$/.test(u))return dav('No usuário, use só letras sem acento, números e ponto.',1);if(p!=$('cs2').value)return dav('As duas senhas estão diferentes.',1);
+ocupa($('fc'),async()=>{const r=await pede('/functions/v1/conta',{acao:'cadastrar',usuario:u,senha:p,convite:$('cc').value.trim()});
+if(!r.ok)return dav({existe:'Esse usuário já existe. Escolha outro.',convite:'Este convite não vale mais. Peça outro a quem convidou você.',usuario:'Esse usuário não pode ser usado. Tente outro.',senha:'Escolha uma senha mais forte, com pelo menos 8 caracteres.'}[r.j?.erro]||NET,1);
+sav('biblia-convite','');if(await entra(u,p)){tela('pc');dav('Conta criada. Seu progresso já está sendo salvo.')}else{tela('fe');$('eu').value=u;dav('Conta criada. Agora entre com seu usuário e senha.')}})};
+$('cv').onclick=async()=>{const t='Paz! Estou lendo a Bíblia católica por este site, com oração e explicação simples. Crie sua conta por aqui: '+location.href.split(/[?#]/)[0]+'#convite-'+conta.conv;try{await navigator.clipboard.writeText(t);dav('Convite copiado. Cole no WhatsApp do seu amigo.')}catch(e){dav(t)}};
+$('fr').onsubmit=e=>{e.preventDefault();ocupa($('fr'),async()=>{const t=await tok();if(!t)return tela('fe');const r=await pede('/functions/v1/conta',{acao:'redefinir',usuario:$('ru').value},t);dav(r.ok?`Senha nova de ${$('ru').value.trim().toLowerCase()}: ${r.j.nova} (envie ao seu amigo e peça para ele trocar depois de entrar)`:r.j?.erro=='nao_existe'?'Não encontrei esse usuário.':r.j?.erro=='admin'?'Não é possível trocar a senha dessa conta por aqui.':NET,!r.ok)})};
+$('ft').onsubmit=e=>{e.preventDefault();ocupa($('ft'),async()=>{const t=await tok();if(!t)return tela('fe');const r=await pede('/auth/v1/user',{password:$('ts').value},t,'PUT');$('ts').value='';dav(r.ok?'Senha trocada.':r.j?.error_code=='same_password'?'A senha nova é igual à atual.':r.st==422?'Escolha uma senha mais forte.':r.j?.error_code=='reauthentication_needed'?'Saia, entre de novo e tente outra vez.':NET,!r.ok)})};
+const fecha=()=>{conta=null;sav('biblia-conta','');sav('biblia-oracao','');limpa();modo();nuv('');paint();$('dc').close()};
+$('fa').onsubmit=e=>{e.preventDefault();if($('au').value.trim().toLowerCase()!=conta.u)return dav('O usuário digitado não confere.',1);ocupa($('fa'),async()=>{const t=await tok();if(!t)return tela('fe');const r=await pede('/functions/v1/conta',{acao:'apagar'},t);if(r.ok)fecha();else dav(NET,1)})};
+let forca=false;$('sair').onclick=()=>ocupa($('pc'),async()=>{save();if(!forca){for(let i=0;i<20&&ocup;i++)await new Promise(f=>setTimeout(f,300));await sinc();if(Object.keys(pend).length){forca=true;return dav('Há leituras que ainda não foram salvas na nuvem. Toque de novo em Sair para sair mesmo assim.',1)}}
+forca=false;const t=conta?.at;fecha();if(t)pede('/auth/v1/logout?scope=local',{},t).catch(()=>{})});
 cur=next();paint();reza(get('biblia-oracao')!=hoje());
 let dia=hoje();const vira=()=>{if(document.visibilityState=='visible'&&hoje()!=dia){dia=hoje();save();if(get('biblia-oracao')!=dia){if($('gr').open)$('gr').close();reza(true)}}};
 document.addEventListener('visibilitychange',vira);addEventListener('pageshow',vira);addEventListener('focus',vira);
 /* No iPhone o icone da tela inicial tem memoria propria, entao o link pessoal precisa continuar no endereco. */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
-const chega=()=>{const h=location.hash;if(!/^#(b1|k)-/.test(h))return false;const k=h.startsWith('#k-');msg(usa(h));if(!(k&&IOS))history.replaceState(null,'',location.pathname);return k};
-if(!chega()&&chave){nuv('Conectando...');sinc()}
+const chega=()=>{const h=location.hash,cv=/^#convite-([a-z0-9]{8,40})$/i.exec(h);if(SITE&&cv){history.replaceState(null,'',location.pathname);sav('biblia-convite',cv[1].toLowerCase());if(!conta&&$('oracao').hidden)convida();return false}if(!/^#(b1|k)-/.test(h))return false;const k=h.startsWith('#k-');msg(usa(h));if(!(k&&IOS))history.replaceState(null,'',location.pathname);return k};
+if(!chega()&&(conta||chave)){nuv('Conectando...');sinc()}
 addEventListener('hashchange',chega);addEventListener('online',sinc);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')sinc();else if(chave){save();sinc()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')sinc();else if(conta||chave){save();sinc()}});
 setInterval(()=>{if(document.visibilityState=='visible')sinc()},60000);
 (async()=>{try{sample=await claude.use('sample');if(sample){$('ia').hidden=false;$('hf').textContent='4. Terminou?'}}catch(e){}})();
 (async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
