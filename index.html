@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Minha Bíblia católica</title>
+<meta name="claude:search" content="Guia para ler a Bíblia católica inteira, 73 livros e 1.334 capítulos, para iniciantes. Abre com a oração ao Espírito Santo e traz gravuras bíblicas. A pessoa vê o próximo capítulo, lê uma explicação simples, abre o texto, tira dúvidas e marca como lido. Uma rosácea de vitral se ilumina conforme os livros avançam. Plano de leitura, tracker, reading plan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10132b);--ink:light-dark(#171a38,#eef0ff);--mut:light-dark(#545a7d,#b3b8dc);--line:light-dark(#d5d8e8,#343a68);--soft:light-dark(#fbe9a9,#3a3560)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:32px;margin-bottom:10px}h3{font-size:22px}p{margin:0 0 12px;max-width:66ch}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,.btn{font:700 18px/1.2 "Alegreya Sans",system-ui,sans-serif;min-height:48px;padding:11px 18px;border-radius:6px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#oracao{min-height:100vh;background:#7d1027;color:#fff8e6;display:grid;place-items:center;padding:24px max(5vw,16px) 40px;text-align:center}
+#oracao svg{width:min(100%,440px);display:block;margin:0 auto}
+#oracao h1{font-size:clamp(34px,6vw,50px);margin:6px 0 16px}
+#oracao p{font:500 22px/1.45 Alegreya,Georgia,serif;margin:0 auto 14px;max-width:32em}
+#oracao button{background:#ffd873;border-color:#ffd873;color:#3b0a14;min-width:min(100%,320px);margin-top:10px;font-size:20px}
+</style>
+<section id="oracao"><div>
+<svg viewBox="0 0 400 230" aria-hidden="true"><g fill="#ffd873"><path opacity=".9" d="M200 100 192 230h16Z"/><path opacity=".55" d="M200 100 132 230h22ZM200 100 246 230h22Z"/><path opacity=".35" d="M200 100 60 230h30ZM200 100 310 230h30ZM200 100 0 200v26ZM200 100 400 200v26Z"/></g><circle cx="200" cy="104" r="84" fill="#ffd873"/><circle cx="200" cy="104" r="84" fill="none" stroke="#fff3c4" stroke-width="4"/><g fill="#fff"><path id="asa" d="M196 116C164 94 120 52 46 40c14 20 22 28 36 38-9 2-15 2-23 1 15 17 27 24 43 29-7 4-12 5-20 5 26 24 76 36 114 30Z"/><path d="M196 116C164 94 120 52 46 40c14 20 22 28 36 38-9 2-15 2-23 1 15 17 27 24 43 29-7 4-12 5-20 5 26 24 76 36 114 30Z" transform="matrix(-1 0 0 1 400 0)"/><path d="M200 96 172 34l17 8 11-16 11 16 17-8Z"/><path d="M200 74c24 22 26 62 13 92a13 13 0 0 1-26 0c-13-30-11-70 13-92Z"/></g><path fill="#e8902c" d="m194 178 6 14 6-14Z"/><g fill="#7d1027"><circle cx="194" cy="167" r="2.2"/><circle cx="206" cy="167" r="2.2"/></g><g fill="none" stroke="#d9c9b4" stroke-width="2.4" stroke-linecap="round"><path d="M82 78c30 12 62 28 104 40M102 108c26 8 50 14 82 18M318 78c-30 12-62 28-104 40M298 108c-26 8-50 14-82 18M200 44v44M188 48l8 38M212 48l-8 38"/></g></svg>
+<h1>Vinde, Espírito Santo</h1>
+<p>Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor.</p>
+<p>Enviai o vosso Espírito e tudo será criado, e renovareis a face da terra.</p>
+<p><strong>Oremos.</strong> Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, fazei que apreciemos retamente todas as coisas segundo o mesmo Espírito e gozemos sempre da sua consolação. Por Cristo, Senhor nosso. Amém.</p>
+<button id="amem">Amém. Começar a leitura</button>
+</div></section>
+<main id="tudo">
+
+<style>
+.hero{background:#1b2a7a;color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.hero h1{font-size:clamp(32px,5vw,48px);margin-bottom:14px}
+#card{background:#fff;color:#171a38;border-radius:8px;padding:18px}
+#card small{font-size:16px;color:#545a7d}
+#ref{font:700 38px/1.1 Alegreya,Georgia,serif;margin:2px 0 14px}
+#card h3{font-size:20px;margin:18px 0 6px}
+#card p{margin-bottom:8px}
+#card .cheio{width:100%;margin-top:6px}
+.azul{background:#1b2a7a;border-color:#1b2a7a;color:#fff}.verm{background:#b3122f;border-color:#b3122f;color:#fff}
+#card input,#card textarea{width:100%;font:17px/1.4 "Alegreya Sans",sans-serif;padding:11px;border:1px solid #8c92b5;border-radius:6px;background:#fff;color:#171a38}
+#card textarea{min-height:76px;resize:vertical}
+#duv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+#resp{white-space:pre-wrap;background:#eef0fb;border-radius:6px;padding:14px;margin-top:10px;overflow-wrap:anywhere}
+#livro summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:44px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#aviso{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#2f7d4f;color:#fff;border-radius:6px;padding:8px 14px;margin-bottom:12px}
+#aviso button{min-height:44px;padding:8px 14px}
+.lado{position:sticky;top:20px;text-align:center}
+#rosa{width:100%;max-width:470px;display:block;margin:0 auto 12px}
+#rosa path{stroke:#0b1136;stroke-width:2.2;cursor:pointer;transition:fill .5s}#rosa .at{stroke:#fff;stroke-width:3}
+#cont{font:700 24px/1.2 Alegreya,Georgia,serif;margin:0 auto 6px}
+.lado p{margin-inline:auto}
+#ritmo{font:700 17px "Alegreya Sans",sans-serif;min-height:44px;padding:8px;border-radius:6px;border:1px solid #fff;background:#1b2a7a;color:#fff}
+@media(max-width:720px){.hero .in{grid-template-columns:minmax(0,1fr)}.lado{position:static}#rosa{max-width:310px}}
+#card{overflow:hidden}
+#fig{display:block;position:relative;width:calc(100% + 36px);margin:-18px -18px 14px;padding:0;border:0;border-radius:0;background:#0c1238;color:#fff}
+#fig img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 42%}
+#fig span{position:absolute;inset:auto 0 0;padding:34px 18px 10px;text-align:left;font-weight:500;font-size:16px;background:linear-gradient(transparent,#0c1238)}
+#gr{border:0;border-radius:8px;padding:14px;background:#0c1238;color:#fff3d2;max-width:min(94vw,680px);text-align:center}#gr::backdrop{background:#000a}
+#gr img{max-width:100%;max-height:72vh;display:block;margin:0 auto 10px}#gr p{margin:0 auto 10px}
+.topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:16px}.topo h1{margin:0!important}
+</style>
+<header class="band hero"><div class="in">
+<div><div class="topo"><h1>Minha Bíblia católica</h1><button id="rezar">Rezar antes de ler</button></div>
+<div id="aviso" role="status" hidden><span></span><button id="desf">Desfazer</button></div>
+<section id="card">
+<button id="fig" aria-label="Ampliar a gravura"><img alt=""><span></span></button>
+<small id="etapa"></small><div id="ref"></div>
+<details id="livro"><summary></summary><p></p></details>
+<h3>1. Entenda antes de ler</h3><p id="dica"></p>
+<h3>2. Leia o capítulo</h3><a class="btn azul cheio" id="ler" target="_blank" rel="noopener"></a>
+<div id="ia" hidden><h3>3. Não entendeu? Pergunte</h3>
+<button class="cheio" id="exp">Explicar este capítulo</button>
+<form id="duv"><input id="perg" aria-label="Sua dúvida sobre o capítulo" placeholder="Ou escreva sua dúvida" autocomplete="off"><button>Enviar</button></form>
+<div id="resp" aria-live="polite" hidden></div></div>
+<div id="fora" hidden><h3>3. Não entendeu? Pergunte</h3><a class="btn cheio" id="link" target="_blank" rel="noopener">Pedir explicação ao Claude</a><p style="font-size:16px;margin-top:6px">Abre o Claude com a pergunta já escrita. É preciso entrar na sua conta.</p></div>
+<h3 id="hf"></h3><button class="verm cheio" id="lido"></button>
+<details style="margin-top:14px"><summary style="cursor:pointer;min-height:44px;padding:8px 0;font-weight:700">Minha anotação</summary><textarea id="nota" aria-label="Minha anotação" placeholder="O que ficou para mim"></textarea></details>
+<div class="par"><button id="ant">Anterior</button><button id="prox">Próximo</button></div>
+<button class="cheio" id="onde">Ir para onde parei</button>
+</section></div>
+<div class="lado"><svg id="rosa" viewBox="0 0 400 400" role="img" aria-label="Rosácea com 73 vidros, um por livro da Bíblia"></svg>
+<p id="cont"></p><p>Cada vidro é um livro e vai ganhando cor conforme você lê.</p>
+<p><label for="ritmo">Meu ritmo </label><select id="ritmo"><option value="1">1 capítulo por dia</option><option value="2">2 capítulos por dia</option><option value="4">4 capítulos por dia</option></select></p><p id="prev"></p></div>
+</div></header>
+
+<style>
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:16px}
+.et{border-radius:8px;overflow:hidden;background:#0c1238}.et[open]{grid-column:1/-1;background:none}
+.et>summary{cursor:pointer;list-style:none;position:relative;display:block;color:#fff;border-radius:8px;overflow:hidden;background:#0c1238}.et>summary::-webkit-details-marker{display:none}
+.et>summary img{display:block;width:100%;height:190px;object-fit:cover;object-position:50% 40%}
+.et>summary div{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,#0c1238 75%)}
+.et>summary span{display:block;margin-top:4px;color:#fff3d2}.et[open]>summary{margin-bottom:12px}
+.liv{margin:0 0 6px;border-left:0}.liv summary{cursor:pointer;min-height:44px;padding:9px 12px;border-radius:6px;background:light-dark(#f1f2fa,#1c2146);display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.liv p{padding:10px 4px 0;font-size:17px}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;padding:4px 0 14px}
+.caps button{padding:0;min-height:46px;border-color:var(--line)}.caps .ok{background:#1b2a7a;border-color:#1b2a7a;color:#fff}
+</style>
+<section class="band"><div class="in"><h2>Todos os 73 livros</h2><p>Esta é a ordem que facilita entender: Jesus primeiro, depois a história desde o começo. Toque num livro para escolher um capítulo.</p><div id="lista"></div></div></section>
+
+<section class="band leva"><style>.leva{background:#1b2a7a;color:#fff}.leva form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.leva input{flex:1 1 220px;font:17px "Alegreya Sans",sans-serif;padding:11px;border:1px solid #fff;border-radius:6px;background:#fff;color:#171a38}</style><div class="in"><h2>Levar meu progresso para outro aparelho</h2><p id="lt">Copie o código aqui, mande para você mesmo e cole no outro aparelho. Ele leva os capítulos lidos, não as anotações.</p><button id="cop">Copiar meu progresso</button><form id="col"><input id="cod" aria-label="Código do progresso" placeholder="Cole aqui o que você copiou" autocomplete="off"><button>Usar</button></form><p id="ls" role="status" style="margin-top:10px"></p></div></section>
+
+<style>.fim{background:var(--soft)}.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}.duas ul{padding-left:20px;margin:0}.duas li{margin-bottom:8px}</style>
+<section class="band fim"><div class="in duas">
+<div><h2>Como ler</h2><ul><li>Comece pela oração ao Espírito Santo.</li><li>Leia devagar e guarde uma frase.</li><li>Responda a Deus com suas palavras.</li><li>Fique um minuto em silêncio.</li></ul></div>
+<div><h2>Bom saber</h2><ul><li>Pode usar sua Bíblia de papel e marcar aqui.</li><li>Os Salmos seguem a numeração da Ave-Maria: “O Senhor é meu pastor” é o 22. No site, use só o texto, porque os comentários abaixo dos salmos podem tratar de outro número.</li><li>As explicações ajudam, mas podem errar. Dúvida de fé séria? Converse com o padre ou a catequese.</li><li>As imagens são gravuras de Gustave Doré (1832-1883), em domínio público.</li></ul></div>
+</div></section>
+<dialog id="gr" aria-label="Gravura ampliada"><img alt=""><p></p><button>Fechar</button></dialog>
+</main>
+
+<script type="text/plain" id="dados">
+# Conhecer Jesus|#e0213f
+@ sao-marcos|Marcos|16|O Evangelho mais curto e direto. A tradição o liga a Marcos, companheiro de Pedro. Ele quer responder a uma pergunta: quem é Jesus?
+1-3|Jesus aparece na Galileia, é batizado, chama os discípulos e cura. O povo se admira, mas as autoridades começam a se incomodar.
+4-5|Jesus ensina por parábolas, que são histórias simples com um sentido maior. Depois mostra seu poder sobre a tempestade, o mal, a doença e a morte.
+6-8|Jesus multiplica os pães e acolhe estrangeiros. No capítulo 8 vem o centro do livro: Pedro diz que ele é o Cristo, mas ainda não entende a cruz.
+9-10|A caminho de Jerusalém, Jesus anuncia três vezes a sua morte. Os discípulos pensam em grandeza; ele ensina que o maior é quem serve.
+11-13|Última semana em Jerusalém. Jesus entra na cidade, expulsa os vendedores do Templo e discute com os chefes. O capítulo 13 usa imagens fortes para pedir vigilância.
+14-16|Última ceia, prisão, morte e Ressurreição. É o coração da fé cristã. Leia sem pressa.
+# As origens do povo de Deus|#f28c1b
+@ genesis|Gênesis|50|O livro dos começos: do mundo, do pecado e da família que Deus escolheu para abençoar todos os povos. Os primeiros capítulos usam linguagem simbólica para dizer verdades sobre Deus e sobre nós.
+1-3|Deus cria tudo bom, e o ser humano à sua imagem. A desconfiança rompe essa amizade: é o pecado das origens. Mesmo assim, Deus não abandona ninguém.
+4-11|O mal se espalha: Caim mata Abel, vem o dilúvio, os homens erguem Babel. Com Noé, Deus faz aliança e recomeça.
+12-25|Abraão deixa sua terra confiando numa promessa: terra, filhos e bênção para todos. A espera é longa. O sacrifício de Isaac é difícil, mas termina com Deus salvando o menino.
+26-36|Jacó engana o irmão, foge, forma família e luta com Deus. Sai mudado e recebe o nome Israel. Seus doze filhos dão origem às doze tribos.
+37-50|José é vendido pelos irmãos e vira governador do Egito. Ele perdoa, e a família se salva da fome. Deus tira o bem até do mal que fizeram.
+@ exodo|Êxodo|40|“Êxodo” quer dizer saída. Deus liberta o povo da escravidão no Egito e faz aliança com ele no Sinai. É a base da Páscoa.
+1-6|O povo sofre como escravo. Deus chama Moisés na sarça ardente e revela seu nome. Moisés tem medo, e Deus promete estar com ele.
+7-13|As dez pragas mostram que o faraó não é deus. Na noite da Páscoa, o sangue do cordeiro protege as casas. Os cristãos veem ali uma figura de Jesus.
+14-18|O mar se abre, e o povo sai livre. No deserto reclama de fome e sede, e Deus dá o maná e a água.
+19-24|No Sinai, Deus entrega os Dez Mandamentos e faz aliança. Repare na ordem: primeiro ele liberta, depois pede fidelidade.
+25-31|Instruções para construir a Tenda, lugar da presença de Deus. São muitos detalhes. Repare na Arca, na mesa e no candelabro, e siga sem se prender às medidas.
+32-34|O povo adora um bezerro de ouro. Moisés intercede, e Deus se revela misericordioso e renova a aliança.
+35-40|A Tenda é construída como Deus pediu. Repete muito dos capítulos 25 a 31. No fim, a glória de Deus vem morar no meio do povo.
+@ levitico|Levítico|27|O livro mais difícil para iniciantes. São leis de culto e pureza dadas ao povo antigo. A ideia central: sejam santos, porque Deus é santo. Os cristãos não seguem as leis rituais, porque Cristo as levou à plenitude.
+1-7|Tipos de sacrifício. Oferecer um animal era devolver a Deus algo valioso e pedir perdão. Para os cristãos, tudo isso aponta para o sacrifício de Jesus.
+8-10|Aarão e seus filhos são consagrados sacerdotes. Uma tragédia lembra que o culto pede respeito.
+11-15|Regras do que é puro e impuro: comida, parto, doenças. “Impuro” aqui não é pecado; é não estar apto para o culto naquele momento.
+16-17|O Dia da Expiação, quando se pedia perdão pelos pecados de todo o povo. É a origem da expressão “bode expiatório”.
+18-20|Regras de vida e de família. No capítulo 19 está uma joia: “Amarás o teu próximo como a ti mesmo”. As punições duras refletem a sociedade daquela época.
+21-27|Sacerdotes, festas e o ano do jubileu, quando dívidas eram perdoadas. É daí que vem a ideia dos jubileus da Igreja.
+@ numeros|Números|36|O povo passa cerca de quarenta anos no deserto. O nome vem dos recenseamentos. O tema é a paciência de Deus com um povo que reclama.
+1-10|Contagem das tribos e organização da marcha. Pode ler mais rápido. No capítulo 6 está a bela bênção: “O Senhor te abençoe e te guarde”.
+11-14|O povo reclama e tem medo de entrar na terra prometida. Por não confiar, aquela geração fica no deserto.
+15-19|Revoltas contra Moisés e Aarão, e novas leis. O bastão de Aarão floresce como sinal da escolha de Deus.
+20-25|Moisés também falha. O povo é curado olhando a serpente de bronze, imagem que Jesus usa em João 3. Balaão quer amaldiçoar e acaba abençoando.
+26-36|Uma nova geração se prepara para entrar na terra. Josué é escolhido. Há listas, partilhas e um texto duro de guerra no capítulo 31, próprio daquele tempo.
+@ deuteronomio|Deuteronômio|34|O nome significa “segunda lei”. São discursos de despedida de Moisés antes da entrada na terra. A palavra-chave é “lembra-te”.
+1-4|Moisés recorda a caminhada pelo deserto e o cuidado de Deus.
+5-11|Os Dez Mandamentos de novo e a grande oração: “Escuta, Israel”. Deus quer ser amado de todo o coração.
+12-26|Leis para a vida na terra. Algumas são duras para nós, mas repare no cuidado com o pobre, a viúva, o órfão e o estrangeiro.
+27-30|Bênçãos e maldições: as escolhas têm consequências. O apelo final é bonito: “Escolhe a vida”.
+31-34|Moisés passa a missão a Josué, canta, abençoa as tribos e morre vendo a terra de longe.
+# A terra prometida e os reis|#f5c71a
+@ josue|Josué|24|O povo entra na terra prometida. Os relatos de guerra são duros. A Igreja os lê à luz de Cristo: a revelação foi crescendo aos poucos até Jesus, que manda amar os inimigos.
+1-5|Josué assume e atravessa o Jordão. Raab, uma mulher estrangeira, confia em Deus e ajuda o povo.
+6-12|Jericó e outras batalhas. Quem conta quer mostrar que a terra é dom de Deus. A linguagem segue o costume de guerra da época.
+13-21|Divisão da terra entre as tribos. São listas de lugares: leia rápido, sem culpa.
+22-24|Despedida de Josué. Ele pede uma decisão: “Eu e minha casa serviremos ao Senhor”.
+@ juizes|Juízes|21|Juízes aqui são líderes que Deus chama em tempos de crise. O livro repete um ciclo: o povo se afasta, sofre, clama e é salvo.
+1-5|O ciclo começa. Débora, profetisa e juíza, conduz o povo à vitória.
+6-9|Gedeão, inseguro, vence com poucos homens. Seu filho Abimelec quer o poder à força e acaba mal.
+10-12|Jefté faz um voto terrível. A Bíblia conta o fato, mas não o aprova.
+13-16|Sansão tem muita força e pouca sabedoria. No fim, volta-se para Deus.
+17-21|Histórias muito violentas de um tempo sem rumo, em que cada um fazia o que queria. O livro mostra aonde isso leva.
+@ rute|Rute|4|Uma história curta e delicada depois de tanta guerra. Rute, estrangeira e viúva, fica ao lado da sogra. Ela será bisavó de Davi e está entre os antepassados de Jesus.
+1-4|Rute escolhe a fidelidade, trabalha no campo e encontra Booz, que age com bondade. Deus atua nas coisas simples do dia a dia.
+@ i-samuel|1 Samuel|31|A passagem dos juízes para os reis. Três personagens: Samuel, o profeta; Saul, o primeiro rei; e Davi, o escolhido.
+1-7|Ana reza por um filho, e nasce Samuel. Ainda menino, ele aprende a dizer: “Fala, Senhor, teu servo escuta”.
+8-15|O povo quer um rei como os outros povos. Saul é ungido, começa bem, mas passa a desobedecer.
+16-20|Davi, o caçula, é escolhido. Vence Golias, faz amizade com Jônatas e desperta o ciúme de Saul.
+21-31|Davi foge e poupa duas vezes a vida de Saul. O rei termina sozinho e morre em batalha.
+@ ii-samuel|2 Samuel|24|O reinado de Davi, com suas glórias e seus pecados. A Bíblia não esconde os erros dos seus heróis.
+1-6|Davi chora Saul, torna-se rei de todo o povo e leva a Arca para Jerusalém.
+7-10|Deus promete a Davi um reino para sempre. Os cristãos veem a promessa cumprida em Jesus, chamado Filho de Davi.
+11-12|Davi toma Betsabeia e manda matar o marido dela. O profeta Natã o confronta, e ele se arrepende. O Salmo 50 é ligado a este momento.
+13-20|A violência entra na casa de Davi. Seu filho Absalão se revolta e morre. Há cenas fortes de abuso e vingança, que o texto mostra como desgraça.
+21-24|Episódios finais: um canto de louvor, os guerreiros de Davi e o recenseamento.
+@ i-reis|1 Reis|22|De Salomão à divisão do reino. Depois dele há dois reinos: Israel, no norte, e Judá, no sul. Guarde isso, ajuda muito a entender os profetas.
+1-4|Salomão sucede Davi. Podendo pedir tudo, pede sabedoria para governar.
+5-8|Construção do Templo de Jerusalém. A oração de Salomão no capítulo 8 vale a leitura atenta.
+9-11|Riqueza e fama, e depois a queda: Salomão divide o coração entre Deus e os ídolos.
+12-16|O reino se parte em dois. Muitos reis passam rápido, quase todos julgados por sua infidelidade.
+17-22|O profeta Elias enfrenta o rei Acab e os sacerdotes de Baal. Esgotado, encontra Deus na brisa suave.
+@ ii-reis|2 Reis|25|A história termina em tragédia: os dois reinos caem. O norte cai diante da Assíria, em 722 a.C.; o sul, diante da Babilônia, em 587 a.C.
+1-8|Elias é levado ao céu, e Eliseu continua a missão. Ele cura Naamã, um estrangeiro.
+9-17|Golpes e idolatria no reino do norte, até a destruição de Samaria.
+18-20|Ezequias, um bom rei de Judá, confia em Deus quando Jerusalém é cercada. O profeta Isaías está ao seu lado.
+21-25|Josias tenta uma grande reforma, mas é tarde. Jerusalém e o Templo são destruídos, e o povo vai para o exílio na Babilônia.
+@ i-cronicas|1 Crônicas|29|Reconta a história depois do exílio, para dar esperança a quem voltava. Fala pouco dos pecados de Davi e muito do Templo.
+1-9|Longas listas de famílias. Para quem perdeu tudo, saber de onde veio era importante. Passe os olhos e siga.
+10-20|O reinado de Davi, já conhecido, contado como modelo de fé.
+21-29|Davi prepara a construção do Templo e o culto. A oração do capítulo 29 é muito bonita.
+@ ii-cronicas|2 Crônicas|36|Continua com Salomão e os reis de Judá. Termina com uma porta aberta: o convite para voltar do exílio.
+1-9|Salomão e o Templo.
+10-20|Reis de Judá até Josafá, que vence confiando na oração.
+21-28|Reis bons e maus se alternam. A infidelidade traz ruína.
+29-36|As reformas de Ezequias e Josias, a queda de Jerusalém e o anúncio de Ciro, que permite a volta.
+# Jesus e a primeira Igreja|#ff7ab0
+@ sao-lucas|Lucas|24|O Evangelho da misericórdia, atento aos pobres, às mulheres e aos pecadores. Colocamos aqui para você reencontrar Jesus já conhecendo Moisés e Davi.
+1-2|A infância de Jesus vista de perto de Maria: a Anunciação, a visita a Isabel, o nascimento em Belém. Daqui vêm mistérios do terço e parte da Ave-Maria.
+3-6|Batismo, tentações e início da missão. Em Nazaré, Jesus diz que veio anunciar boa notícia aos pobres.
+7-9|Curas, perdão e envio dos discípulos. Repare como Jesus acolhe quem todos rejeitavam.
+10-13|A caminho de Jerusalém: o bom samaritano, Marta e Maria, e o Pai-Nosso.
+14-16|Parábolas sobre os perdidos: a ovelha, a moeda e o filho que volta. Mostram a alegria de Deus quando alguém retorna.
+17-19|Oração insistente, o fariseu e o publicano, e Zaqueu, que muda de vida.
+20-21|Discussões no Templo e o anúncio de tempos difíceis.
+22-24|Ceia, paixão e Ressurreição. Só Lucas conta o encontro com os discípulos de Emaús, que lembra a missa: Palavra e pão partido.
+@ atos-dos-apostolos|Atos|28|A continuação de Lucas. Conta como a Igreja nasceu e se espalhou de Jerusalém até Roma, conduzida pelo Espírito Santo.
+1-5|Ascensão, Pentecostes e a primeira comunidade, que rezava e partilhava os bens.
+6-8|Estêvão é o primeiro mártir. A perseguição espalha os cristãos, e a fé vai junto.
+9-12|Paulo se converte. Pedro entende que o Evangelho é para todos os povos.
+13-15|Primeira viagem de Paulo e a reunião de Jerusalém: quem não é judeu não precisa seguir a lei ritual de Moisés.
+16-20|Paulo funda comunidades na atual Turquia e na Grécia. Muitas receberão cartas que você vai ler depois.
+21-28|Paulo é preso, defende-se e chega a Roma depois de um naufrágio. O livro termina com o Evangelho sendo anunciado.
+# Os profetas|#2fa866
+@ amos|Amós|9|Profeta não é adivinho: é quem fala em nome de Deus. Amós, um pastor, denuncia a riqueza injusta no reino do norte, no século VIII a.C.
+1-6|Contra as nações e contra o próprio Israel. Deus não aceita culto bonito com exploração do pobre.
+7-9|Visões de julgamento. No fim, uma promessa de restauração.
+@ oseias|Oseias|14|Oseias vive um casamento ferido pela traição e vê nisso o amor de Deus por um povo infiel.
+1-3|O casamento do profeta como sinal: Deus ama e quer reconquistar.
+4-10|Acusações contra a infidelidade. “Quero o amor, e não os sacrifícios”, frase que Jesus retoma.
+11-14|Deus aparece como pai que ensina o filho a andar. Termina com um convite à volta.
+@ isaias|Isaías|66|O profeta mais citado no Novo Testamento. Muitos estudiosos veem três partes, de épocas diferentes: antes, durante e depois do exílio.
+1-6|Denúncia da injustiça e o chamado de Isaías. O “Santo, Santo, Santo” da missa vem do capítulo 6.
+7-12|O livro do Emanuel, “Deus conosco”. Textos do Advento e do Natal.
+13-23|Palavras contra as nações vizinhas. Ideia geral: nenhum império é eterno. Leia mais rápido se precisar.
+24-35|Julgamento e esperança. No capítulo 35, o deserto floresce.
+36-39|A história do cerco de Jerusalém, já vista em 2 Reis.
+40-48|“Consolai o meu povo.” Mensagem para os exilados na Babilônia: Deus vai trazer vocês de volta.
+49-55|Os cantos do Servo. O capítulo 53 fala de alguém que sofre pelos outros. Os cristãos reconhecem ali Jesus.
+56-66|Depois da volta: justiça, luz sobre Jerusalém e a promessa de novos céus e nova terra. Jesus lê o capítulo 61 em Nazaré.
+@ miqueias|Miqueias|7|Da mesma época de Isaías. Defende os camponeses explorados.
+1-3|Contra chefes e profetas que se vendem.
+4-7|Esperança: de Belém virá um líder. No capítulo 6, o resumo do que Deus pede: justiça, bondade e humildade.
+@ naum|Naum|3|Poema sobre a queda de Nínive, capital da Assíria, império que esmagava os povos.
+1-3|A linguagem é dura porque é o grito de um povo oprimido. A mensagem: a violência não tem a última palavra.
+@ sofonias|Sofonias|3|Anuncia o “dia do Senhor”, quando Deus põe tudo às claras.
+1-3|Começa com ameaça e termina em festa: Deus se alegra com seu povo e guarda os humildes.
+@ habacuc|Habacuc|3|Um profeta que discute com Deus: por que o mal vence?
+1-3|Deus responde que o justo viverá por sua fé. O livro termina com um canto de confiança mesmo sem colheita nenhuma.
+@ jeremias|Jeremias|52|Jeremias sofreu muito por dizer a verdade antes da queda de Jerusalém. É um dos profetas que mais abrem o coração. O livro não segue a ordem dos fatos.
+1-6|O chamado do jovem Jeremias e os primeiros apelos à conversão.
+7-20|Contra a falsa segurança: não basta ter o Templo. Aqui estão as queixas sinceras do profeta a Deus.
+21-29|Conflitos com reis e falsos profetas. No capítulo 29, a carta aos exilados com planos de paz e esperança.
+30-33|O livro da consolação. O capítulo 31 anuncia uma nova aliança escrita no coração, a mesma palavra que ouvimos na missa.
+34-45|Perseguição, prisão e queda de Jerusalém. Parte do povo foge para o Egito.
+46-52|Palavras contra as nações e o relato final da destruição.
+@ lamentacoes|Lamentações|5|Cinco poemas de luto pela destruição de Jerusalém.
+1-5|Chorar diante de Deus também é oração. No meio, no capítulo 3, brilha a confiança: a misericórdia do Senhor se renova cada manhã.
+@ baruc|Baruc|6|Livro que as Bíblias protestantes não trazem. É ligado a Baruc, secretário de Jeremias.
+1-3|Confissão dos pecados do povo exilado e elogio da sabedoria.
+4-5|Jerusalém fala como mãe e consola os filhos. Deus vai trazê-los de volta.
+6|A Carta de Jeremias: um texto irônico contra os ídolos, que não falam nem andam.
+@ ezequiel|Ezequiel|48|Sacerdote e profeta entre os exilados na Babilônia. Usa visões e gestos estranhos. Procure a mensagem por trás da imagem.
+1-3|Visão da glória de Deus. A surpresa é esta: Deus também está com o povo no exílio.
+4-11|Gestos simbólicos sobre a queda de Jerusalém. A glória de Deus sai do Templo.
+12-24|Cada um responde por seus atos. Há comparações muito fortes sobre infidelidade nos capítulos 16 e 23.
+25-32|Palavras contra outras nações. Pode ler mais rápido.
+33-39|Esperança: Deus é o bom pastor, dá um coração novo e faz reviver os ossos secos.
+40-48|Visão de um novo Templo, com muitas medidas. Repare na água que sai dele e dá vida, no capítulo 47.
+@ daniel|Daniel|14|Escrito para animar judeus perseguidos. Mistura histórias de fidelidade e visões simbólicas.
+1-6|Daniel e os amigos permanecem fiéis: a fornalha, a escrita na parede e a cova dos leões. O canto dos três jovens está só na versão católica.
+7-12|Visões com animais que representam impérios. O Filho do Homem, título que Jesus usa, aparece no capítulo 7. O 12 fala da ressurreição.
+13-14|Partes que as Bíblias protestantes não trazem: Daniel salva Susana, acusada injustamente, e desmascara os ídolos.
+@ abdias|Abdias|1|O menor livro do Antigo Testamento.
+1|Contra Edom, povo parente que se aproveitou da queda de Jerusalém. Lição: não se alegrar com a desgraça do irmão.
+# A volta do exílio e a resistência|#17a3c4
+@ esdras|Esdras|10|O rei persa Ciro permite a volta dos exilados, em 538 a.C. É hora de reconstruir.
+1-6|O povo volta e refaz o Templo, com alegria, lágrimas e oposição.
+7-10|Esdras ensina a Lei. A separação dos casamentos mistos é um texto difícil, ligado ao medo de perder a fé e a identidade.
+@ neemias|Neemias|13|Neemias deixa um bom cargo na corte persa para reconstruir as muralhas de Jerusalém.
+1-7|Ele reza, planeja, trabalha e enfrenta zombaria.
+8-13|A Lei é lida em público, e o povo chora e festeja. Depois vêm compromissos e correções.
+@ ageu|Ageu|2|Profeta da reconstrução, no ano 520 a.C.
+1-2|O povo cuidava só das próprias casas e esquecia o Templo. Pergunta para nós: o que vem primeiro?
+@ zacarias|Zacarias|14|Companheiro de Ageu. Tem muitas visões e textos citados na Paixão de Jesus.
+1-8|Oito visões de encorajamento para quem reconstrói.
+9-14|O rei humilde montado num jumento, lembrado no Domingo de Ramos, e aquele que foi transpassado.
+@ malaquias|Malaquias|3|O último livro do Antigo Testamento na ordem da Bíblia católica.
+1-3|Contra um culto feito de qualquer jeito. Anuncia um mensageiro que prepara o caminho. Os cristãos veem nele João Batista.
+@ joel|Joel|4|Uma praga de gafanhotos vira chamado à conversão.
+1-2|“Rasgai o coração, e não as vestes.” É leitura da Quarta-feira de Cinzas.
+3-4|Deus promete derramar seu Espírito sobre todos. Pedro cita este texto em Pentecostes.
+@ jonas|Jonas|4|Uma história com humor e lição profunda, contada para ensinar.
+1-4|Jonas foge porque não quer que Deus perdoe os inimigos. O tema não é o peixe: é a misericórdia de Deus, maior que a nossa.
+@ tobias|Tobias|14|Livro que as Bíblias protestantes não trazem. É uma história de família, fé e providência.
+1-4|Tobit, homem justo, fica cego. Longe dali, Sara também sofre. Os dois rezam no mesmo momento.
+5-12|O jovem Tobias viaja com um companheiro que é o anjo Rafael. Casa-se com Sara e cura o pai.
+13-14|Canto de louvor e despedida. Lição: Deus caminha conosco sem que a gente perceba.
+@ judite|Judite|16|Livro que as Bíblias protestantes não trazem. Tem forma de narrativa exemplar: uma viúva corajosa salva seu povo.
+1-7|Um grande exército, comandado por Holofernes, ameaça e cerca a cidade de Betúlia.
+8-16|Judite reza, age e vence o general. É uma cena de guerra violenta. O centro é a confiança em Deus, que se serve de quem parece fraco.
+@ ester|Ester|16|Uma jovem judia torna-se rainha da Pérsia e salva seu povo do extermínio. A Bíblia católica tem partes a mais, com orações.
+1-5|Ester chega ao trono. Amã planeja matar os judeus, e Mardoqueu pede que ela arrisque a vida por eles.
+6-10|A situação se inverte, e Amã cai. Nasce a festa judaica de Purim.
+11-16|As partes acrescentadas em grego: o sonho de Mardoqueu, as orações e as cartas do rei. Elas completam cenas dos capítulos anteriores.
+@ i-macabeus|1 Macabeus|16|Livro que as Bíblias protestantes não trazem. No século II a.C., um rei grego proíbe a fé judaica. A família dos Macabeus resiste.
+1-4|Perseguição, revolta e nova consagração do Templo, lembrada na festa judaica de Hanucá.
+5-9|Batalhas de Judas Macabeu até sua morte. São muitos nomes; siga a linha principal.
+10-16|Os irmãos Jônatas e Simão continuam, entre guerras e acordos, até a independência.
+@ ii-macabeus|2 Macabeus|15|Não continua o primeiro: reconta parte da mesma época, com olhar mais religioso.
+1-5|Cartas de abertura e a corrupção que levou à crise.
+6-7|O velho Eleazar e a mãe com sete filhos morrem por fidelidade. Cenas duras, com fé clara na ressurreição.
+8-15|Vitórias de Judas. No capítulo 12, a oração pelos mortos, texto importante para a fé católica no purgatório.
+# Oração e sabedoria|#4b6bff
+@ jo|Jó|42|Por que o justo sofre? Um grande poema sobre a dor. O livro recusa respostas fáceis.
+1-2|Jó perde tudo sem ter culpa. O leitor sabe disso, mas os amigos dele não.
+3-14|Jó desabafa. Os amigos insistem que, se ele sofre, é porque pecou. Cuidado: as falas dos amigos nem sempre estão certas.
+15-31|O debate esquenta. Jó protesta, mas não larga Deus. No capítulo 19: “Eu sei que meu redentor vive”.
+32-37|Eliú, um jovem, tenta outra explicação: o sofrimento pode educar.
+38-42|Deus responde mostrando a grandeza da criação. Não explica tudo, mas se faz presente. Depois corrige os amigos e restaura Jó.
+@ salmos|Salmos|150|O livro de orações da Bíblia, rezado por Jesus e pela Igreja todos os dias. Há salmo para alegria, medo, raiva, culpa e gratidão. Dica: você também pode ler um por dia junto com os outros livros.
+1-40|Muitos pedidos de socorro e muita confiança. O 21 começa com as palavras de Jesus na cruz, e o 22 é “O Senhor é meu pastor”. Quando o salmista fala de inimigos, pense também no mal que você enfrenta.
+41-71|Saudade de Deus e pedido de perdão. O 41 compara a alma à corça com sede, e o 50 é o grande salmo de arrependimento.
+72-88|Perguntas difíceis de um povo ferido: por que os maus vão bem? Onde está Deus? Rezar também é perguntar.
+89-105|Deus é rei e refúgio. O 90 é o salmo da proteção, e o 102 canta a misericórdia.
+106-117|Ação de graças. Os salmos 112 a 117 eram cantados na Páscoa judaica.
+118|O salmo mais longo, sobre o amor à Palavra de Deus. Divida em vários dias se quiser.
+119-133|Cânticos de subida, rezados por peregrinos a caminho de Jerusalém. São curtos e lindos. O 129 é o “Das profundezas”.
+134-150|Lembrança, saudade e louvor. O 136 traz a dor do exílio, com um final violento que é grito de vítima. O 138 diz que Deus nos conhece por inteiro. O livro termina em aleluia.
+@ proverbios|Provérbios|31|Frases curtas para viver bem, muitas atribuídas a Salomão. São conselhos gerais, não promessas automáticas.
+1-9|Um pai aconselha o filho. A Sabedoria aparece como uma mulher que convida à sua mesa.
+10-22|Frases soltas sobre trabalho, língua, dinheiro e amizade. Escolha uma por dia.
+23-31|Mais conselhos e, no fim, o elogio da mulher forte e trabalhadora.
+@ eclesiastes|Eclesiastes|12|Um sábio olha a vida sem ilusão. “Vaidade” aqui quer dizer sopro, coisa que passa.
+1-6|Prazer, trabalho e riqueza não preenchem tudo. No capítulo 3, há tempo para cada coisa.
+7-12|Conselhos realistas. Conclusão: alegre-se com o que é simples e respeite a Deus.
+@ cantico-dos-canticos|Cântico dos Cânticos|8|Poemas de amor entre um homem e uma mulher. A tradição vê também o amor de Deus por seu povo e de Cristo pela Igreja.
+1-8|Os dois se procuram e se elogiam com imagens da natureza. No fim: o amor é forte como a morte.
+@ sabedoria|Sabedoria|19|Livro que as Bíblias protestantes não trazem. Escrito em grego, perto do tempo de Jesus, para judeus que viviam no estrangeiro.
+1-5|O destino dos justos: “as almas dos justos estão nas mãos de Deus”. A morte não é o fim.
+6-9|Elogio da sabedoria e a oração para recebê-la.
+10-19|A sabedoria de Deus guiando a história, sobretudo a saída do Egito. Critica também os ídolos.
+@ eclesiastico|Eclesiástico|51|Também chamado Sirácida; as Bíblias protestantes não o trazem. Não confunda com Eclesiastes. São conselhos práticos de um mestre, Jesus filho de Sirac.
+1-10|Respeito a Deus, honra aos pais, humildade e amizade verdadeira.
+11-23|Dinheiro, prudência, língua e domínio de si.
+24-30|A sabedoria faz seu próprio elogio. Depois, família e educação. Algumas frases sobre mulheres refletem a cultura da época.
+31-43|Vida em sociedade, saúde e o respeito ao médico no capítulo 38. Termina louvando a criação.
+44-51|Elogio dos antepassados, um resumo da história que você já conhece.
+# O Evangelho, as cartas e a esperança|#a04be0
+@ sao-mateus|Mateus|28|Escrito para cristãos de origem judaica. Mostra que Jesus cumpre as promessas. Você já vai reconhecer muitas citações do Antigo Testamento.
+1-4|Origem de Jesus, os magos, a fuga para o Egito, o batismo e as tentações. A lista de nomes liga Jesus a Abraão e Davi.
+5-7|O Sermão da Montanha: as bem-aventuranças, o Pai-Nosso e o jeito cristão de viver. Volte aqui sempre.
+8-12|Milagres e envio dos discípulos. Cresce a oposição.
+13-17|Parábolas do Reino. No capítulo 16, Jesus diz a Pedro: “sobre esta pedra edificarei a minha Igreja”, base da missão do papa.
+18-20|A vida em comunidade: perdão sem limite, matrimônio e serviço.
+21-25|Em Jerusalém. No capítulo 25, seremos julgados pelo amor aos que têm fome, sede e estão sozinhos.
+26-28|Paixão e Ressurreição. Termina com o envio: ide a todos os povos. “Estou convosco todos os dias.”
+@ i-tessalonicenses|1 Tessalonicenses|5|Provavelmente o texto mais antigo do Novo Testamento, por volta do ano 50. As cartas de Paulo respondem a problemas reais das comunidades.
+1-5|Paulo anima uma comunidade jovem e consola quem perdeu parentes: os mortos em Cristo ressuscitarão.
+@ ii-tessalonicenses|2 Tessalonicenses|3|Alguns achavam que o fim do mundo já estava chegando.
+1-3|Calma, trabalho e perseverança. Não se deixe assustar por boatos.
+@ galatas|Gálatas|6|Carta forte e emocionada sobre a liberdade cristã.
+1-6|Não é a lei ritual que salva, mas a fé em Cristo, que age pelo amor. No capítulo 5, os frutos do Espírito.
+@ i-corintios|1 Coríntios|16|Corinto era uma cidade agitada, e a comunidade, dividida.
+1-6|Divisões, orgulho e escândalos. A cruz parece loucura, mas é a sabedoria de Deus.
+7-10|Perguntas sobre casamento, celibato e respeito à consciência do outro.
+11-14|A Eucaristia, os dons do Espírito e o hino ao amor. A comunidade é um corpo com muitos membros. A regra do véu era costume da época.
+15-16|A Ressurreição de Cristo e a nossa. Sem ela, a fé seria vazia.
+@ ii-corintios|2 Coríntios|13|Paulo abre o coração depois de conflitos com a comunidade.
+1-7|Deus consola para que saibamos consolar. Somos vasos de barro com um tesouro dentro.
+8-13|Um pedido de ajuda para os pobres e a defesa de Paulo: a força de Deus aparece na fraqueza.
+@ romanos|Romanos|16|A carta mais profunda e uma das mais difíceis de Paulo. Leia aos poucos.
+1-4|Todos pecaram e precisam de Deus. Abraão é o exemplo de fé.
+5-8|Em Cristo começa uma vida nova. O capítulo 8 é um dos mais belos da Bíblia: nada nos separa do amor de Deus.
+9-11|E o povo judeu? Deus não volta atrás em suas promessas.
+12-16|A fé na prática: amor, respeito, paz e cuidado com o mais fraco. Termina com saudações.
+@ filipenses|Filipenses|4|Paulo está preso, e esta é a carta da alegria.
+1-4|No capítulo 2, o hino de Cristo que se fez servo. No 4: “Alegrai-vos sempre no Senhor”.
+@ filemon|Filêmon|1|Um bilhete curtinho.
+1|Paulo pede a Filêmon que receba de volta o escravo Onésimo como irmão. Uma semente de grande mudança.
+@ colossenses|Colossenses|4|Contra ideias que diminuíam Jesus.
+1-4|Cristo está acima de tudo. Por isso, vista-se de bondade e paciência. As regras sobre escravos são do contexto da época.
+@ efesios|Efésios|6|Uma meditação sobre a Igreja, corpo de Cristo.
+1-3|O plano de Deus: reunir todos em Cristo. Somos salvos por graça.
+4-6|Unidade, vida nova, família e as armas da fé.
+@ i-timoteo|1 Timóteo|6|Conselhos a um jovem líder. Com 2 Timóteo e Tito, forma as cartas pastorais.
+1-6|Oração, boa doutrina e escolha dos responsáveis. Alerta contra o amor ao dinheiro.
+@ ii-timoteo|2 Timóteo|4|Tem o tom de uma despedida.
+1-4|Guarde a fé e não se envergonhe. “Combati o bom combate.” No capítulo 3, o valor da Escritura.
+@ tito|Tito|3|Instruções para organizar a Igreja em Creta.
+1-3|Líderes corretos e vida coerente. Deus nos salvou por misericórdia, pelo batismo.
+@ hebreus|Hebreus|13|Uma espécie de sermão. Agora o Levítico ajuda: Jesus é o sacerdote e o sacrifício definitivo.
+1-7|Jesus está acima dos anjos e de Moisés, e conhece nossas fraquezas.
+8-10|A nova aliança e o sacrifício único de Cristo.
+11-13|A galeria dos heróis da fé e o convite a perseverar com os olhos em Jesus.
+@ sao-tiago|Tiago|5|Uma carta prática, sem rodeios.
+1-5|Fé sem obras é morta. Cuidado com a língua e com desprezar o pobre. O capítulo 5 é base da Unção dos Enfermos.
+@ i-sao-pedro|1 Pedro|5|Para cristãos que sofriam por causa da fé.
+1-5|Esperança viva, vida digna e coragem. Coloque suas preocupações em Deus.
+@ ii-sao-pedro|2 Pedro|3|Alerta contra falsos mestres.
+1-3|Crescer na fé e esperar com paciência: para Deus, um dia é como mil anos.
+@ sao-judas|Judas|1|Não é o Judas que traiu Jesus. Uma carta curta e severa.
+1|Um chamado a defender a fé e ajudar quem tem dúvidas.
+@ sao-joao|João|21|O Evangelho mais profundo, com linguagem simbólica: luz, água, pão, vida. Fica para o fim porque você já tem bagagem.
+1-4|O Verbo se fez carne. Caná, Nicodemos e a samaritana. Os milagres são chamados de sinais.
+5-10|Jesus se revela: “Eu sou o pão da vida”, “a luz do mundo”, “o bom pastor”. O capítulo 6 é fundamental para entender a Eucaristia.
+11-12|Lázaro volta à vida. Jesus é a ressurreição, e a hora da cruz se aproxima.
+13-17|A despedida: lava-pés, mandamento do amor, promessa do Espírito Santo e a longa oração de Jesus por nós.
+18-19|A paixão. Na cruz, Jesus entrega Maria ao discípulo amado como mãe.
+20-21|A Ressurreição, o perdão dos pecados confiado aos apóstolos, a dúvida de Tomé e o amor de Pedro.
+@ i-sao-joao|1 João|5|Para saber se conhecemos a Deus de verdade.
+1-5|Deus é luz e Deus é amor. Quem não ama o irmão que vê não ama a Deus que não vê.
+@ ii-sao-joao|2 João|1|Um bilhete a uma comunidade.
+1|Viver no amor e na verdade.
+@ iii-sao-joao|3 João|1|Um bilhete a Gaio.
+1|Elogio à hospitalidade e crítica a quem gosta de mandar.
+@ apocalipse|Apocalipse|22|“Apocalipse” quer dizer revelação. Foi escrito para cristãos perseguidos pelo Império Romano. É cheio de símbolos e não serve para calcular o fim do mundo. A mensagem: Cristo já venceu.
+1-3|Visão de Cristo e cartas a sete igrejas, com elogios e correções.
+4-7|A liturgia do céu e o Cordeiro, que é Jesus. O sete indica plenitude, e o branco, vitória.
+8-11|As trombetas anunciam o julgamento e lembram as pragas do Egito. São imagens, não uma previsão literal.
+12-14|A mulher vestida de sol e o dragão. A Igreja vê nela o povo de Deus e também Maria. As feras representam o poder que persegue.
+15-18|Queda da “Babilônia”, nome simbólico de Roma e de todo poder injusto.
+19-22|Vitória final. Novo céu, nova terra, e Deus enxuga toda lágrima. A Bíblia termina com um pedido: “Vem, Senhor Jesus!”
+</script>
+<script type="text/plain" id="figs">
+sao-marcos|1-3|062|Jesus cura os doentes
+sao-marcos|4|064|Jesus acalma a tempestade
+sao-marcos|5|072|A filha de Jairo
+sao-marcos|6-7|068|Jesus caminha sobre as águas
+sao-marcos|8-10|065|Jesus liberta o possesso mudo
+sao-marcos|11|069|Entrada em Jerusalém
+sao-marcos|12-13|071|A oferta da viúva
+sao-marcos|14|082|A última ceia
+sao-marcos|15|088|A crucifixão
+sao-marcos|16|091|O anjo junto ao sepulcro
+genesis|1-2|001|A criação de Eva
+genesis|3|002|A expulsão do jardim
+genesis|4-5|003|Caim e Abel
+genesis|6-9|004|O dilúvio
+genesis|10-11|006|A torre de Babel
+genesis|12-18|007|Abraão e os três visitantes
+genesis|19-21|010|Agar no deserto
+genesis|22-23|011|A prova de fé de Abraão
+genesis|24-26|013|Eliezer e Rebeca
+genesis|27-28|014|Isaac abençoa Jacó
+genesis|29-36|015|Jacó guarda os rebanhos
+genesis|37-40|016|José vendido pelos irmãos
+genesis|41-44|017|José interpreta os sonhos do faraó
+genesis|45-50|018|José se revela aos irmãos
+exodo|1-40|019|Moisés salvo das águas
+josue|1-24|020|A batalha de Gabaon
+juizes|1-5|022|O canto de Débora
+juizes|6-12|024|A filha de Jefté e as companheiras
+juizes|13-21|025|Sansão e o leão
+rute|1|028|Noemi e suas noras
+rute|2-4|029|Rute e Booz
+i-samuel|1-7|030|A volta da Arca
+i-samuel|8-20|031|Davi com a harpa diante de Saul
+i-samuel|21-31|032|Davi poupa a vida de Saul
+ii-samuel|1-24|035|Davi chora por Absalão
+i-reis|1-4|037|O julgamento de Salomão
+i-reis|5-22|038|Os cedros para o Templo
+ii-reis|1-17|041|Elias no carro de fogo
+ii-reis|18-25|045|A queda do exército assírio
+ii-cronicas|1-36|036|O rei Salomão
+sao-lucas|1-2|057|O nascimento de Jesus
+sao-lucas|3-9|066|Jesus na sinagoga
+sao-lucas|10-13|074|O bom samaritano chega à hospedaria
+sao-lucas|14-16|075|A volta do filho pródigo
+sao-lucas|17-19|077|O fariseu e o publicano
+sao-lucas|20-21|070|O tributo a César
+sao-lucas|22-23|083|A agonia no horto
+sao-lucas|24|092|A caminho de Emaús
+atos-dos-apostolos|1-5|093|A Ascensão de Jesus
+atos-dos-apostolos|6-8|094|O martírio de Estêvão
+atos-dos-apostolos|9-11|095|A conversão de Paulo
+atos-dos-apostolos|12-15|096|O anjo liberta Pedro
+atos-dos-apostolos|16-20|097|Paulo em Éfeso
+atos-dos-apostolos|21-26|098|Paulo ameaçado pela multidão
+atos-dos-apostolos|27-28|099|O naufrágio de Paulo
+amos|1-9|053|O profeta Amós
+isaias|1-66|044|O profeta Isaías
+baruc|1-6|046|O profeta Baruc
+ezequiel|1-36|047|Ezequiel anuncia a palavra de Deus
+ezequiel|37-48|048|A visão dos ossos secos
+daniel|1-2|049|O profeta Daniel
+daniel|3-4|050|Os três jovens na fornalha
+daniel|5|051|O banquete de Baltazar
+daniel|6-12|052|Daniel na cova dos leões
+daniel|13-14|055|Daniel e os sacerdotes de Bel
+jonas|1-4|054|Jonas prega em Nínive
+ester|1-16|043|Ester acusa Amã
+ii-macabeus|1-15|056|Heliodoro castigado no Templo
+salmos|1-150|031|Davi com a harpa diante de Saul
+proverbios|1-31|036|O rei Salomão
+eclesiastes|1-12|036|O rei Salomão
+sao-mateus|1|058|A estrela do Oriente
+sao-mateus|2-4|059|A fuga para o Egito
+sao-mateus|5-7|063|O Sermão da Montanha
+sao-mateus|8-12|067|Os discípulos colhem espigas no sábado
+sao-mateus|13-20|068|Jesus caminha sobre as águas
+sao-mateus|21-25|069|Entrada em Jerusalém
+sao-mateus|26-28|089|Fim da crucifixão
+i-tessalonicenses|1-5|095|A conversão de Paulo
+ii-tessalonicenses|1-3|095|A conversão de Paulo
+galatas|1-6|095|A conversão de Paulo
+i-corintios|1-16|095|A conversão de Paulo
+ii-corintios|1-13|099|O naufrágio de Paulo
+romanos|1-16|095|A conversão de Paulo
+filipenses|1-4|095|A conversão de Paulo
+filemon|1|095|A conversão de Paulo
+colossenses|1-4|095|A conversão de Paulo
+efesios|1-6|097|Paulo em Éfeso
+sao-joao|1-4|078|Jesus e a samaritana
+sao-joao|5-10|079|Jesus e a mulher acusada
+sao-joao|11-12|080|A ressurreição de Lázaro
+sao-joao|13-17|082|A última ceia
+sao-joao|18-19|086|Jesus cai sob a cruz
+sao-joao|20-21|091|O anjo junto ao sepulcro
+apocalipse|6-18|100|O cavaleiro da visão de João
+</script>
+<script>{
+const $=i=>document.getElementById(i),E=[],B=[],D=[],ix={},CAPA=['068','007','037','093','044','054','031','063'];
+const Y={'001':15,'007':10,'013':25,'014':35,'016':25,'018':35,'019':30,'022':18,'028':48,'029':22,'035':22,'036':22,'037':12,'041':12,'044':22,'045':18,'047':12,'049':18,'053':12,'058':18,'059':35,'065':30,'066':24,'067':30,'069':25,'070':25,'071':35,'072':30,'074':25,'077':35,'078':35,'079':28,'086':38,'088':30,'091':75,'093':25,'096':25,'097':12,'100':30},pos=i=>`50% ${Y[i]??42}%`;
+const F=$('figs').textContent.trim().split('\n').map(l=>{const [s,r,i,t]=l.split('|'),[a,z]=r.split('-');return{s,a:+a,z:+(z||a),i,t}});
+for(const l of $('dados').textContent.trim().split('\n')){
+ if(l[0]=='#'){const [n,c]=l.slice(2).split('|');E.push({n,c,b:[]})}
+ else if(l[0]=='@'){const [s,n,q,t]=l.slice(2).split('|'),b={s,n,q:+q,t,e:E.length-1,i:B.length,g:[],d:D.length};B.push(b);E.at(-1).b.push(b);for(let c=1;c<=b.q;c++){ix[s+'-'+c]=D.length;D.push({id:s+'-'+c,b,c})}}
+ else{const [r,t]=l.split('|'),[a,z]=r.split('-');B.at(-1).g.push({a:+a,z:+(z||a),t})}}
+let S={},cur=0,col=null,sample=null,ult=null,ctl=null;
+try{S=JSON.parse(localStorage.biblia90)||{}}catch(e){}
+const get=k=>{try{return localStorage[k]||''}catch(e){return''}},sav=(k,v)=>{try{localStorage[k]=v}catch(e){}};
+const ok=i=>!!S[D[i].id]?.done,q={};
+const next=(f=0)=>{for(let i=f;i<D.length;i++)if(!ok(i))return i;const i=D.findIndex((d,j)=>!ok(j));return i<0?D.length-1:i};
+const nome=d=>d.b.n=='Salmos'?'Salmo '+d.c:d.b.n+' '+d.c;
+const push=id=>{if(!col)return;q[id]=(q[id]||Promise.resolve()).then(()=>col.doc(id).set({...S[id]})).catch(()=>{})};
+const put=(id,o)=>{S[id]={done:false,note:"",...S[id],...o,t:Date.now()};sav('biblia90',JSON.stringify(S))};
+const lidos=b=>{let n=0;for(let i=b.d;i<b.d+b.q;i++)n+=ok(i);return n};
+{let h='';const p=(a,x)=>(200+x*Math.sin(a)).toFixed(1)+' '+(200-x*Math.cos(a)).toFixed(1);
+E.slice(1).forEach((e,k)=>{const r=42+k*22,R=r+22,m=e.b.length;e.b.forEach((b,i)=>{const a=i/m*2*Math.PI,z=(i+1)/m*2*Math.PI;h+=`<path data-b="${b.i}" d="M${p(a,r)}L${p(a,R)}A${R} ${R} 0 0 1 ${p(z,R)}L${p(z,r)}A${r} ${r} 0 0 0 ${p(a,r)}Z"><title>${b.n}</title></path>`})});
+$('rosa').innerHTML=h+'<path data-b="0" d="M200 158a42 42 0 1 1 0 84a42 42 0 1 1 0-84Z"><title>Marcos</title></path><path style="stroke:none;pointer-events:none" fill="#fff3c4" d="M195 176h10v15h14v10h-14v25h-10v-25h-14v-10h14z"/><circle cx="200" cy="200" r="196" fill="none" stroke="#0b1136" stroke-width="5"/>'}
+$('lista').innerHTML=E.map((e,k)=>`<details class="et" data-e="${k}"><summary><img src="img/${CAPA[k]}.webp" alt="" loading="lazy" style="object-position:${pos(CAPA[k])}"><div><h3>${e.n}</h3><span></span></div></summary>${e.b.map(b=>`<details class="liv" data-b="${b.i}"><summary>${b.n}<span></span></summary><div></div></details>`).join('')}</details>`).join('');
+const caps=x=>{const b=B[x.dataset.b];x.lastElementChild.innerHTML=`<p>${b.t}</p><div class="caps">${Array.from({length:b.q},(_,i)=>`<button data-i="${b.d+i}" class="${ok(b.d+i)?'ok':''}" aria-label="${b.n} ${i+1}${ok(b.d+i)?', lido':''}">${i+1}</button>`).join('')}</div>`};
+const livs=[...document.querySelectorAll('.liv')];
+livs.forEach(x=>x.addEventListener('toggle',()=>{if(x.open)caps(x)}));
+const mil=n=>n.toLocaleString('pt-BR');
+const prog=()=>{let tot=0;const L=B.map(b=>{const n=lidos(b);tot+=n;return n});
+document.querySelectorAll('#rosa [data-b]').forEach(p=>{const b=B[p.dataset.b],f=L[b.i]/b.q;p.setAttribute('fill',f?`color-mix(in srgb,${E[b.e].c} ${Math.round(30+70*f)}%,#33408f)`:'#33408f');p.classList.toggle('at',D[cur].b==b)});
+livs.forEach(x=>{const b=B[x.dataset.b];x.querySelector('span').textContent=L[b.i]==b.q?'Completo':L[b.i]+' de '+b.q;if(x.open)caps(x)});
+document.querySelectorAll('.et').forEach((x,k)=>{const n=E[k].b.filter(b=>L[b.i]==b.q).length;x.querySelector('summary span').textContent=`${n} de ${E[k].b.length} ${E[k].b.length==1?'livro':'livros'}`});
+$('cont').textContent=tot==D.length?'Você leu a Bíblia inteira!':`${mil(tot)} de ${mil(D.length)} capítulos lidos`;
+const falta=Math.ceil((D.length-tot)/$('ritmo').value),m=Math.round(falta/30.4);
+$('prev').textContent=!falta?'':falta<45?`Nesse ritmo, faltam ${falta} dias.`:m<12?`Nesse ritmo, faltam cerca de ${m} meses.`:`Nesse ritmo, falta cerca de ${(falta/365).toFixed(1).replace('.',',').replace(',0','')} ${falta/365<1.95?'ano':'anos'}.`};
+const paint=()=>{const d=D[cur],b=d.b,g=b.g.find(x=>d.c>=x.a&&d.c<=x.z);
+$('etapa').textContent=(cur==next()?'Sua próxima leitura · ':'')+E[b.e].n;$('ref').textContent=nome(d);
+{const f=F.find(x=>x.s==b.s&&d.c>=x.a&&d.c<=x.z);$('fig').hidden=!f;if(f){const u=`img/${f.i}.webp`,im=$('fig').firstElementChild;if(im.getAttribute('src')!=u)im.src=u;im.style.objectPosition=pos(f.i);$('fig').lastElementChild.textContent=f.t}}
+$('link').href='https://claude.ai/new?q='+encodeURIComponent(`Explique ${nome(d)} (numeração da Bíblia Ave-Maria) para uma pessoa católica que está começando a ler a Bíblia. Use palavras simples: o que acontece, palavras e costumes difíceis, o que ensina segundo a Igreja e uma pergunta para pensar hoje.`);
+$('livro').querySelector('summary').textContent='Sobre este livro: '+b.n;$('livro').querySelector('p').textContent=b.t;$('livro').open=d.c==1;
+$('dica').textContent=(g.z>g.a?`${b.n=='Salmos'?'Salmos':'Capítulos'} ${g.a} a ${g.z}: `:'')+g.t;
+$('ler').href=`https://www.bibliacatolica.com.br/biblia-ave-maria/${b.s}/${d.c}/`;$('ler').textContent='Ler '+nome(d);
+$('hf').textContent=(sample||!$('fora').hidden?'4':'3')+'. Terminou?';$('lido').textContent=ok(cur)?'Desmarcar este capítulo':'Já li';
+if(document.activeElement!==$('nota'))$('nota').value=S[d.id]?.note||'';
+const x=get('biblia-exp-'+d.id);if(!ctl){$('resp').hidden=!x;$('resp').textContent=x}
+$('ant').disabled=!cur;$('prox').disabled=cur==D.length-1;prog()};
+let tm=0;const save=()=>{if(tm){clearTimeout(tm);tm=0;push(D[cur].id)}};
+const topo=()=>$('card').scrollIntoView({block:'start'});
+const go=(i,up=1)=>{save();$('nota').blur();ctl?.abort();ctl=null;$('exp').disabled=false;$('perg').value='';cur=Math.max(0,Math.min(D.length-1,i));paint();if(up)topo()};
+$('lido').onclick=()=>{const i=cur,d=D[i],o=!ok(i);put(d.id,{done:o});clearTimeout(tm);tm=0;push(d.id);
+if(o){ult=i;$('aviso').firstElementChild.textContent=nome(d)+' marcado como lido.';$('aviso').hidden=false;go(next(i),0);$('aviso').scrollIntoView({block:'start'})}else{$('aviso').hidden=true;paint()}};
+$('desf').onclick=()=>{put(D[ult].id,{done:false});push(D[ult].id);$('aviso').hidden=true;go(ult)};
+$('nota').oninput=()=>{put(D[cur].id,{note:$('nota').value});clearTimeout(tm);tm=setTimeout(save,900)};$('nota').onblur=save;
+$('ant').onclick=()=>go(cur-1);$('prox').onclick=()=>go(cur+1);$('onde').onclick=()=>go(next());
+$('ritmo').value=['1','2','4'].includes(get('biblia-ritmo'))?get('biblia-ritmo'):'1';$('ritmo').onchange=()=>{sav('biblia-ritmo',$('ritmo').value);prog()};
+$('lista').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+$('rosa').onclick=e=>{const p=e.target.closest('[data-b]');if(!p)return;const b=B[p.dataset.b];for(let i=b.d;i<b.d+b.q;i++)if(!ok(i))return go(i);go(b.d)};
+const ask=async duv=>{const d=D[cur],c=ctl=new AbortController(),r=$('resp');r.hidden=false;r.textContent='Preparando a explicação...';$('exp').disabled=true;
+const base=`Você ajuda uma pessoa católica, iniciante na leitura da Bíblia, a entender ${nome(d)} na numeração da Bíblia Ave-Maria${d.b.s=='salmos'?' (numeração grega/Vulgata: o Salmo 22 é "O Senhor é meu pastor")':''}. Use português do Brasil bem simples, frases curtas, sem gênero para a pessoa. Siga a leitura católica. Se houver leituras diferentes ou incerteza, diga. Não invente versículos nem copie trechos longos: indique os números dos versículos. Texto puro, sem markdown, asteriscos ou travessões.`;
+const p=duv?`${base}\n\nDúvida da pessoa sobre esse capítulo:\n${duv}\n\nResponda direto à dúvida, em até 180 palavras.`:`${base}\n\nExplique o capítulo em até 300 palavras, nesta ordem, com uma linha em branco entre as partes: "O que acontece", seguindo os versículos em ordem; "Palavras e costumes difíceis"; "O que isso ensina"; "Para pensar hoje", com uma pergunta.`;
+try{const x=await sample(p,{signal:c.signal,modelTier:'default',onText:({text})=>{if(ctl==c)r.textContent=text}});if(ctl!=c)return;r.textContent=x.text+(x.truncated?'\n\n(A resposta foi cortada. Pergunte de novo sobre a parte que faltou.)':'');if(!duv&&!x.truncated)sav('biblia-exp-'+d.id,x.text)}
+catch(e){if(ctl!=c)return;if(e.code=='not_granted'){r.textContent='As explicações não foram autorizadas. Para usar, abra a página de novo e aceite o pedido.'}else r.textContent=e.code=='rate_limited'?'Limite de uso atingido por enquanto. Tente mais tarde; o resto da página continua funcionando.':'Não consegui explicar agora. Tente de novo daqui a pouco.'}
+if(ctl==c){ctl=null;$('exp').disabled=false}};
+$('exp').onclick=()=>ask('');$('duv').onsubmit=e=>{e.preventDefault();const v=$('perg').value.trim();if(v&&!ctl)ask(v)};
+const hoje=()=>new Date().toLocaleDateString('sv');
+const reza=v=>{$('oracao').hidden=!v;$('tudo').hidden=v;scrollTo(0,0)};
+$('amem').onclick=()=>{sav('biblia-oracao',hoje());reza(false)};$('rezar').onclick=()=>reza(true);
+$('fig').onclick=()=>{const g=$('gr'),s=$('fig');g.children[0].src=s.firstElementChild.src;g.children[0].alt=g.children[1].textContent=s.lastElementChild.textContent;g.children[1].textContent+=', gravura de Gustave Doré';g.showModal()};
+$('gr').onclick=e=>{if(e.target.tagName!='IMG')$('gr').close()};
+const SITE=!window.claude;if(SITE){$('fora').hidden=false;$('lt').textContent='Copie o link aqui, mande para você mesmo e abra no outro aparelho. Ele leva os capítulos lidos, não as anotações.'}
+const cod=()=>{const a=new Uint8Array(Math.ceil(D.length/8));D.forEach((d,i)=>{if(ok(i))a[i>>3]|=1<<(i&7)});return 'b1-'+btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const usa=t=>{const x=/b1-([\w-]{200,240})/.exec(t);if(!x)return -1;let s;try{s=atob(x[1].replace(/-/g,'+').replace(/_/g,'/'))}catch(e){return -1}if(s.length!=Math.ceil(D.length/8))return -1;let n=0;D.forEach((d,i)=>{if(s.charCodeAt(i>>3)>>(i&7)&1&&!ok(i)){put(d.id,{done:true});push(d.id);n++}});cur=next();paint();return n};
+const msg=n=>$('ls').textContent=n<0?'Não reconheci esse código. Copie de novo no outro aparelho.':n?`Pronto. ${n} ${n==1?'capítulo novo marcado':'capítulos novos marcados'} como lidos.`.replace(/marcado como lidos/,'marcado como lido'):'Este aparelho já estava em dia.';
+$('cop').onclick=async()=>{const t=(SITE?location.href.split('#')[0]+'#':'')+cod();try{await navigator.clipboard.writeText(t);$('ls').textContent='Copiado. Agora mande para você mesmo e use no outro aparelho.'}catch(e){$('cod').value=t;$('cod').select();$('ls').textContent='Copie o texto que apareceu na caixa.'}};
+$('col').onsubmit=e=>{e.preventDefault();msg(usa($('cod').value));$('cod').value=''};
+cur=next();paint();reza(get('biblia-oracao')!=hoje());
+if(location.hash.startsWith('#b1-')){msg(usa(location.hash));history.replaceState(null,'',location.pathname)}
+(async()=>{try{sample=await claude.use('sample');if(sample){$('ia').hidden=false;$('hf').textContent='4. Terminou?'}}catch(e){}})();
+(async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
+const c=db.collection('data/users/'+id);let first=true;
+c.onSnapshot(s=>{const seen={},was=next();s.docs.forEach(x=>{const v=x.data();seen[x.id]=v.t||0;if((v.t||0)>(S[x.id]?.t||0))S[x.id]={done:!!v.done,note:String(v.note||''),t:v.t}});sav('biblia90',JSON.stringify(S));
+if(first&&!s.metadata?.fromCache){first=false;col=c;Object.keys(S).forEach(k=>{if((S[k].t||0)>(seen[k]||0))push(k)})}
+if(cur==was&&!ctl&&document.activeElement!==$('nota')&&document.activeElement!==$('perg'))cur=next();paint()},()=>{})}catch(e){}})();
+}</script></body></html>
