@@ -593,6 +593,8 @@ const msg=n=>$('ls').textContent=n<0?'Não reconheci esse código. Copie de novo
 $('cop').onclick=async()=>{const t=(SITE?location.href.split('#')[0]+'#':'')+cod();try{await navigator.clipboard.writeText(t);$('ls').textContent='Copiado. Agora mande para você mesmo e use no outro aparelho.'}catch(e){$('cod').value=t;$('cod').select();$('ls').textContent='Copie o texto que apareceu na caixa.'}};
 $('col').onsubmit=e=>{e.preventDefault();msg(usa($('cod').value));$('cod').value=''};
 cur=next();paint();reza(get('biblia-oracao')!=hoje());
+let dia=hoje();const vira=()=>{if(document.visibilityState=='visible'&&hoje()!=dia){dia=hoje();save();if(get('biblia-oracao')!=dia){if($('gr').open)$('gr').close();reza(true)}}};
+document.addEventListener('visibilitychange',vira);addEventListener('pageshow',vira);addEventListener('focus',vira);
 if(location.hash.startsWith('#b1-')){msg(usa(location.hash));history.replaceState(null,'',location.pathname)}
 (async()=>{try{sample=await claude.use('sample');if(sample){$('ia').hidden=false;$('hf').textContent='4. Terminou?'}}catch(e){}})();
 (async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
