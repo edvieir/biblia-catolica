@@ -62,7 +62,7 @@ button:disabled{opacity:.5;cursor:default}
 .lado p{margin-inline:auto}
 #ritmo{font:700 17px "Alegreya Sans",sans-serif;min-height:44px;padding:8px;border-radius:6px;border:1px solid #fff;background:#1b2a7a;color:#fff}
 @media(max-width:720px){.hero .in{grid-template-columns:minmax(0,1fr)}.lado{position:static}#rosa{max-width:310px}}
-#card{overflow:hidden}#papel{background:#fbe9a9;border-radius:6px;padding:12px 14px;margin-top:10px}#papel strong,#papel span{display:block}#papel strong{font-size:20px}#papel span{font-size:16px;margin-top:3px}
+#card{overflow:hidden}#meta{border-bottom:1px solid #d5d8e8;padding-bottom:14px;margin-bottom:12px}#meta strong{font-size:19px}#mc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#mc button{min-height:44px;padding:8px 13px;font-size:17px;border-color:#8c92b5}#mc .ok{background:#2f7d4f;border-color:#2f7d4f;color:#fff}#mc .at{outline:3px solid #1b2a7a;outline-offset:1px}#papel{background:#fbe9a9;border-radius:6px;padding:12px 14px;margin-top:10px}#papel strong,#papel span{display:block}#papel strong{font-size:20px}#papel span{font-size:16px;margin-top:3px}
 #fig{display:block;position:relative;width:calc(100% + 36px);margin:-18px -18px 14px;padding:0;border:0;border-radius:0;background:#0c1238;color:#fff}
 #fig img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 42%}
 #fig span{position:absolute;inset:auto 0 0;padding:34px 18px 10px;text-align:left;font-weight:500;font-size:16px;background:linear-gradient(transparent,#0c1238)}
@@ -75,6 +75,7 @@ button:disabled{opacity:.5;cursor:default}
 <div id="aviso" role="status" hidden><span></span><button id="desf">Desfazer</button></div>
 <section id="card">
 <button id="fig" aria-label="Ampliar a gravura"><img alt=""><span></span></button>
+<div id="meta"><strong id="mt"></strong><div id="mc"></div></div>
 <small id="etapa"></small><div id="ref"></div>
 <details id="livro"><summary></summary><p></p></details>
 <h3>1. Entenda antes de ler</h3><p id="dica"></p>
@@ -92,7 +93,7 @@ button:disabled{opacity:.5;cursor:default}
 </section></div>
 <div class="lado"><svg id="rosa" viewBox="0 0 400 400" role="img" aria-label="Rosácea com 73 vidros, um por livro da Bíblia"></svg>
 <p id="cont"></p><p id="nuv" role="status" style="font-size:16px" hidden></p><p>Cada vidro é um livro e vai ganhando cor conforme você lê.</p>
-<p><label for="ritmo">Meu ritmo </label><select id="ritmo"><option value="1">1 capítulo por dia</option><option value="2">2 capítulos por dia</option><option value="4">4 capítulos por dia</option></select></p><p id="prev"></p></div>
+<p><label for="ritmo">Meu ritmo </label><select id="ritmo"><option value="1">1 capítulo por dia</option><option value="2">2 capítulos por dia</option><option value="3">3 capítulos por dia</option><option value="4">4 capítulos por dia</option><option value="5">5 capítulos por dia</option></select></p><p id="prev"></p></div>
 </div></header>
 
 <style>
@@ -639,12 +640,13 @@ const tok=async()=>{if(!conta)return null;if(conta.exp-60000>Date.now())return c
 if(!ren)ren=(async()=>{const eu=conta.id;try{const g=JSON.parse(get('biblia-conta'));if(g?.id==eu&&g.exp-60000>Date.now()){conta=g;return g.at}}catch(e){}
 const r=await pede('/auth/v1/token?grant_type=refresh_token',{refresh_token:conta.rt});if(conta?.id!=eu)return null;if(r.ok){poe(r.j);return conta.at}
 if(r.st==400||r.st==401||r.st==403){conta=null;sav('biblia-conta','');modo();nuv('Sua entrada venceu. Toque em Entrar para voltar a salvar na nuvem.',1);return null}throw new Error('rede')})().finally(()=>ren=null);return ren};
-const sinc=async()=>{if(!conta&&!chave)return;if(ocup){denovo=true;return}ocup=true;denovo=false;const k=chave,dono=conta?.id,env=Object.keys(pend).filter(i=>S[i]).map(i=>({id:i,done:!!S[i].done,note:String(S[i].note||'').slice(0,5000),t:S[i].t||1}));
+const sinc=async()=>{if(!conta&&!chave)return;if(ocup){denovo=true;return}ocup=true;denovo=false;const k=chave,dono=conta?.id,env=Object.keys(pend).filter(i=>S[i]).map(i=>({id:i,done:!!S[i].done,note:String(S[i].note||'').slice(0,5000),t:S[i].t||1,d:S[i].d||null}));
 try{let r;if(dono){const t=await tok();if(!t){ocup=false;return}r=await pede('/rest/v1/rpc/sincronizar_conta',{mudancas:env},t)}else r=await pede('/rest/v1/rpc/sincronizar',{chave:k,mudancas:env});
 const j=r.j;if(conta?.id!=dono||chave!=k){ocup=false;agenda();return}
 if(r.ok&&Array.isArray(j)){const was=next();env.forEach(e=>{if((S[e.id]?.t||1)==e.t)delete pend[e.id]});guarda();
-let mudou=false;j.forEach(v=>{if(ix[v.id]!==undefined&&(v.t||0)>(S[v.id]?.t||0)){S[v.id]={done:!!v.done,note:String(v.note||''),t:v.t};mudou=true}});
+let mudou=false;j.forEach(v=>{if((ix[v.id]!==undefined||v.id==RIT)&&(v.t||0)>(S[v.id]?.t||0)){S[v.id]={done:!!v.done,note:String(v.note||''),t:v.t,d:v.d||null};mudou=true}});
 if(mudou){sav('biblia90',JSON.stringify(S));if(cur==was&&document.activeElement!==$('nota'))cur=next();paint()}
+if(!S[RIT]&&RS.includes(get('biblia-ritmo'))){put(RIT,{note:get('biblia-ritmo')});pend[RIT]=1;guarda();denovo=true}
 nuv('Progresso salvo e igual em todos os seus aparelhos.')}
 else if(j?.message=='chave invalida'){chave='';sav('biblia-chave','');nuv('Este link pessoal não é válido. Abra de novo o link que você recebeu.',1);modo()}
 else nuv('Não consegui salvar na nuvem agora. Está guardado neste aparelho e vou tentar de novo.')}
@@ -664,7 +666,11 @@ const caps=x=>{const b=B[x.dataset.b];x.lastElementChild.innerHTML=`<p>${b.t}</p
 const livs=[...document.querySelectorAll('.liv')];
 livs.forEach(x=>x.addEventListener('toggle',()=>{if(x.open)caps(x)}));
 const mil=n=>n.toLocaleString('pt-BR');
-const prog=()=>{let tot=0;const L=B.map(b=>{const n=lidos(b);tot+=n;return n});
+const RIT='meta-ritmo-0',RS=['1','2','3','4','5'],hj=t=>!!t&&new Date(t).toDateString()==new Date().toDateString();
+const meta=()=>{const m=S[RIT]?.note;if(RS.includes(m)&&$('ritmo').value!=m)$('ritmo').value=m;const n=+$('ritmo').value,L=[];D.forEach((d,i)=>{if(ok(i)&&hj(S[d.id].d))L.push(i)});L.sort((a,b)=>S[D[a].id].d-S[D[b].id].d);const f=L.length;for(let i=next(),k=f;k<n&&i<D.length;i++)if(!ok(i)){L.push(i);k++}
+const fim=D.every((d,i)=>ok(i));$('meta').hidden=fim&&!f;$('mt').textContent=f>=n||fim?`Meta de hoje cumprida: ${f} ${f==1?'capítulo':'capítulos'}. Parabéns!`:`Meta de hoje: ${f} de ${n} ${n==1?'capítulo':'capítulos'}`;
+$('mc').innerHTML=L.map(i=>`<button data-i="${i}" class="${ok(i)?'ok':''}${i==cur?' at':''}" aria-label="${nome(D[i])}${ok(i)?', lido':''}">${ok(i)?'✓ ':''}${nome(D[i])}</button>`).join('')};
+const prog=()=>{meta();let tot=0;const L=B.map(b=>{const n=lidos(b);tot+=n;return n});
 document.querySelectorAll('#rosa [data-b]').forEach(p=>{const b=B[p.dataset.b],f=L[b.i]/b.q;p.setAttribute('fill',f?`color-mix(in srgb,${E[b.e].c} ${Math.round(30+70*f)}%,#33408f)`:'#33408f');p.classList.toggle('at',D[cur].b==b)});
 livs.forEach(x=>{const b=B[x.dataset.b];x.querySelector('span').textContent=L[b.i]==b.q?'Completo':L[b.i]+' de '+b.q;if(x.open)caps(x)});
 document.querySelectorAll('.et').forEach((x,k)=>{const n=E[k].b.filter(b=>L[b.i]==b.q).length;x.querySelector('summary span').textContent=`${n} de ${E[k].b.length} ${E[k].b.length==1?'livro':'livros'}`});
@@ -688,12 +694,12 @@ $('ant').disabled=!cur;$('prox').disabled=cur==D.length-1;prog()};
 let tm=0;const save=()=>{if(tm){clearTimeout(tm);tm=0;push(D[cur].id)}};
 const topo=()=>$('card').scrollIntoView({block:'start'});
 const go=(i,up=1)=>{save();$('nota').blur();ctl?.abort();ctl=null;$('exp').disabled=false;$('perg').value='';cur=Math.max(0,Math.min(D.length-1,i));paint();if(up)topo()};
-$('lido').onclick=()=>{const i=cur,d=D[i],o=!ok(i);put(d.id,{done:o});clearTimeout(tm);tm=0;push(d.id);
-if(o){ult=i;$('aviso').firstElementChild.textContent=nome(d)+' marcado como lido.';$('aviso').hidden=false;go(next(i),0);$('aviso').scrollIntoView({block:'start'})}else{$('aviso').hidden=true;paint()}};
-$('desf').onclick=()=>{put(D[ult].id,{done:false});push(D[ult].id);$('aviso').hidden=true;go(ult)};
+$('lido').onclick=()=>{const i=cur,d=D[i],o=!ok(i);put(d.id,{done:o,d:o?Date.now():null});clearTimeout(tm);tm=0;push(d.id);
+if(o){ult=i;$('aviso').firstElementChild.textContent=nome(d)+' marcado como lido. '+(()=>{const n=D.filter((x,j)=>ok(j)&&hj(S[x.id].d)).length,f=$('ritmo').value-n;return f>0?`${f==1?'Falta 1':'Faltam '+f} para a meta de hoje.`:'Meta de hoje cumprida!'})();$('aviso').hidden=false;go(next(i),0);$('aviso').scrollIntoView({block:'start'})}else{$('aviso').hidden=true;paint()}};
+$('desf').onclick=()=>{put(D[ult].id,{done:false,d:null});push(D[ult].id);$('aviso').hidden=true;go(ult)};
 $('nota').oninput=()=>{put(D[cur].id,{note:$('nota').value});clearTimeout(tm);tm=setTimeout(save,900)};$('nota').onblur=save;
 $('ant').onclick=()=>go(cur-1);$('prox').onclick=()=>go(cur+1);$('onde').onclick=()=>go(next());
-$('ritmo').value=['1','2','4'].includes(get('biblia-ritmo'))?get('biblia-ritmo'):'1';$('ritmo').onchange=()=>{sav('biblia-ritmo',$('ritmo').value);prog()};
+$('ritmo').value=RS.includes(get('biblia-ritmo'))?get('biblia-ritmo'):'1';$('ritmo').onchange=()=>{const v=$('ritmo').value;sav('biblia-ritmo',v);put(RIT,{note:v});push(RIT);prog()};$('mc').onclick=e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i,0)};
 $('lista').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
 $('rosa').onclick=e=>{const p=e.target.closest('[data-b]');if(!p)return;const b=B[p.dataset.b];for(let i=b.d;i<b.d+b.q;i++)if(!ok(i))return go(i);go(b.d)};
 const ask=async duv=>{const d=D[cur],c=ctl=new AbortController(),r=$('resp');r.hidden=false;r.textContent='Preparando a explicação...';$('exp').disabled=true;
@@ -727,7 +733,7 @@ const ocupa=async(f,fn)=>{const b=[...f.querySelectorAll('button')];b.forEach(x=
 const quem=async()=>{const t=await tok(),eu=conta?.id;if(!t)return;const r=await pede('/rest/v1/rpc/minha_conta',{},t);if(r.ok&&r.j&&conta?.id==eu){conta={...conta,u:r.j.usuario,adm:r.j.admin,conv:r.j.convite,rest:r.j.restam};sav('biblia-conta',JSON.stringify(conta));modo()}};
 const entra=async(u,p)=>{u=u.trim().toLowerCase();const r=await pede('/auth/v1/token?grant_type=password',{email:u+'@edvieir.github.io',password:p});
 if(!r.ok){dav(r.st==429?'Muitas tentativas. Espere alguns minutos.':r.st<500?'Usuário ou senha incorretos.':NET,1);return false}
-save();const ant=get('biblia-dono');if(ant&&ant!=r.j.user.id)limpa();conta=null;poe(r.j,{u});sav('biblia-dono',conta.id);chave='';sav('biblia-chave','');sav('biblia-convite','');Object.keys(S).forEach(i=>pend[i]=1);guarda();modo();paint();nuv('Conectando...');agenda();await quem().catch(()=>{});return true};
+save();const ant=get('biblia-dono');if(ant&&ant!=r.j.user.id)limpa();conta=null;poe(r.j,{u});sav('biblia-dono',conta.id);chave='';sav('biblia-chave','');sav('biblia-convite','');if(!S[RIT]&&get('biblia-ritmo'))S[RIT]={done:false,note:$('ritmo').value,t:1};Object.keys(S).forEach(i=>pend[i]=1);guarda();modo();paint();nuv('Conectando...');agenda();await quem().catch(()=>{});return true};
 $('bconta').onclick=()=>{if(conta){tela('pc');quem().then(()=>conta&&$('dc').open&&!$('pc').hidden&&!$('dav').textContent&&tela('pc')).catch(()=>{})}else tela('fe')};
 $('irc').onclick=$('i1').onclick=()=>{$('cc').value=get('biblia-convite');tela('fc')};$('i2').onclick=()=>tela('fe');$('bcad').onclick=()=>get('biblia-convite')?convida():tela('fc');$('ire').onclick=()=>tela('fe');$('dx').onclick=()=>$('dc').close();$('dc').onclose=()=>document.querySelectorAll('#dc input[type=password]').forEach(i=>i.value='');
 $('fe').onsubmit=e=>{e.preventDefault();ocupa($('fe'),async()=>{if(await entra($('eu').value,$('es').value)){$('dc').close();scrollTo(0,0)}})};
@@ -743,7 +749,7 @@ $('fa').onsubmit=e=>{e.preventDefault();if($('au').value.trim().toLowerCase()!=c
 let forca=false;$('sair').onclick=()=>ocupa($('pc'),async()=>{save();if(!forca){for(let i=0;i<20&&ocup;i++)await new Promise(f=>setTimeout(f,300));await sinc();if(Object.keys(pend).length){forca=true;return dav('Há leituras que ainda não foram salvas na nuvem. Toque de novo em Sair para sair mesmo assim.',1)}}
 forca=false;const t=conta?.at;fecha();if(t)pede('/auth/v1/logout?scope=local',{},t).catch(()=>{})});
 cur=next();paint();reza(get('biblia-oracao')!=hoje());
-let dia=hoje();const vira=()=>{if(document.visibilityState=='visible'&&hoje()!=dia){dia=hoje();save();if(get('biblia-oracao')!=dia){if($('gr').open)$('gr').close();reza(true)}}};
+let dia=hoje();const vira=()=>{if(document.visibilityState=='visible'&&hoje()!=dia){dia=hoje();save();paint();if(get('biblia-oracao')!=dia){if($('gr').open)$('gr').close();reza(true)}}};
 document.addEventListener('visibilitychange',vira);addEventListener('pageshow',vira);addEventListener('focus',vira);
 /* No iPhone o icone da tela inicial tem memoria propria, entao o link pessoal precisa continuar no endereco. */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
@@ -755,7 +761,7 @@ setInterval(()=>{if(document.visibilityState=='visible')sinc()},60000);
 (async()=>{try{sample=await claude.use('sample');if(sample){$('ia').hidden=false;$('hf').textContent='4. Terminou?'}}catch(e){}})();
 (async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
 const c=db.collection('data/users/'+id);let first=true;
-c.onSnapshot(s=>{const seen={},was=next();s.docs.forEach(x=>{const v=x.data();seen[x.id]=v.t||0;if((v.t||0)>(S[x.id]?.t||0))S[x.id]={done:!!v.done,note:String(v.note||''),t:v.t}});sav('biblia90',JSON.stringify(S));
+c.onSnapshot(s=>{const seen={},was=next();s.docs.forEach(x=>{const v=x.data();seen[x.id]=v.t||0;if((v.t||0)>(S[x.id]?.t||0))S[x.id]={done:!!v.done,note:String(v.note||''),t:v.t,d:v.d||null}});sav('biblia90',JSON.stringify(S));
 if(first&&!s.metadata?.fromCache){first=false;col=c;Object.keys(S).forEach(k=>{if((S[k].t||0)>(seen[k]||0))push(k)})}
 if(cur==was&&!ctl&&document.activeElement!==$('nota')&&document.activeElement!==$('perg'))cur=next();paint()},()=>{})}catch(e){}})();
 }</script></body></html>
