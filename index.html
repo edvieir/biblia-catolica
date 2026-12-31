@@ -62,7 +62,7 @@ button:disabled{opacity:.5;cursor:default}
 .lado p{margin-inline:auto}
 #ritmo{font:700 17px "Alegreya Sans",sans-serif;min-height:44px;padding:8px;border-radius:6px;border:1px solid #fff;background:#1b2a7a;color:#fff}
 @media(max-width:720px){.hero .in{grid-template-columns:minmax(0,1fr)}.lado{position:static}#rosa{max-width:310px}}
-#card{overflow:hidden}
+#card{overflow:hidden}#papel{background:#fbe9a9;border-radius:6px;padding:12px 14px;margin-top:10px}#papel strong,#papel span{display:block}#papel strong{font-size:20px}#papel span{font-size:16px;margin-top:3px}
 #fig{display:block;position:relative;width:calc(100% + 36px);margin:-18px -18px 14px;padding:0;border:0;border-radius:0;background:#0c1238;color:#fff}
 #fig img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 42%}
 #fig span{position:absolute;inset:auto 0 0;padding:34px 18px 10px;text-align:left;font-weight:500;font-size:16px;background:linear-gradient(transparent,#0c1238)}
@@ -79,6 +79,7 @@ button:disabled{opacity:.5;cursor:default}
 <details id="livro"><summary></summary><p></p></details>
 <h3>1. Entenda antes de ler</h3><p id="dica"></p>
 <h3>2. Leia o capítulo</h3><a class="btn azul cheio" id="ler" target="_blank" rel="noopener"></a>
+<div id="papel"><strong id="pv"></strong><span id="po"></span><span id="pn"></span></div>
 <div id="ia" hidden><h3>3. Não entendeu? Pergunte</h3>
 <button class="cheio" id="exp">Explicar este capítulo</button>
 <form id="duv"><input id="perg" aria-label="Sua dúvida sobre o capítulo" placeholder="Ou escreva sua dúvida" autocomplete="off"><button>Enviar</button></form>
@@ -113,7 +114,7 @@ button:disabled{opacity:.5;cursor:default}
 <style>.fim{background:var(--soft)}.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}.duas ul{padding-left:20px;margin:0}.duas li{margin-bottom:8px}</style>
 <section class="band fim"><div class="in duas">
 <div><h2>Como ler</h2><ul><li>Comece pela oração ao Espírito Santo.</li><li>Leia devagar e guarde uma frase.</li><li>Responda a Deus com suas palavras.</li><li>Fique um minuto em silêncio.</li></ul></div>
-<div><h2>Bom saber</h2><ul><li>Pode usar sua Bíblia de papel e marcar aqui.</li><li>Os Salmos seguem a numeração da Ave-Maria: “O Senhor é meu pastor” é o 22. No site, use só o texto, porque os comentários abaixo dos salmos podem tratar de outro número.</li><li>As explicações ajudam, mas podem errar. Dúvida de fé séria? Converse com o padre ou a catequese.</li><li>As imagens são gravuras de Gustave Doré (1832-1883), em domínio público.</li></ul></div>
+<div><h2>Bom saber</h2><ul><li>Pode usar sua Bíblia de papel e marcar aqui. “Mc 1,1-45” quer dizer Marcos, capítulo 1, versículos 1 a 45. A contagem é a da Ave-Maria; em outras edições, o último versículo e a ordem de alguns livros podem mudar um pouco.</li><li>Os Salmos seguem a numeração da Ave-Maria: “O Senhor é meu pastor” é o 22. No site, use só o texto, porque os comentários abaixo dos salmos podem tratar de outro número.</li><li>As explicações ajudam, mas podem errar. Dúvida de fé séria? Converse com o padre ou a catequese.</li><li>As imagens são gravuras de Gustave Doré (1832-1883), em domínio público.</li></ul></div>
 </div></section>
 <style>.bts{display:flex;flex-wrap:wrap;gap:8px}#bconta{background:#ffd873;border-color:#ffd873;color:#3b0a14}
 #dc{border:0;border-radius:8px;padding:22px;width:min(94vw,440px);background:#fff;color:#171a38;color-scheme:light}#dc::backdrop{background:#000a}
@@ -439,6 +440,81 @@ button:disabled{opacity:.5;cursor:default}
 15-18|Queda da “Babilônia”, nome simbólico de Roma e de todo poder injusto.
 19-22|Vitória final. Novo céu, nova terra, e Deus enxuga toda lágrima. A Bíblia termina com um pedido: “Vem, Senhor Jesus!”
 </script>
+<script type="text/plain" id="vers">
+genesis Gn|31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,54,33,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26
+exodo Ex|22,25,22,31,23,30,29,28,35,29,10,51,22,31,27,36,16,27,25,26,37,30,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38
+levitico Lv|17,16,17,35,26,23,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34
+numeros Nm|54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,35,28,32,22,29,35,41,30,25,18,65,23,31,39,17,54,42,56,29,34,13
+deuteronomio Dt|46,37,29,49,33,25,26,20,29,22,32,31,19,29,22,22,20,22,21,20,23,29,26,22,19,19,26,69,28,20,30,52,29,12
+josue Js|18,24,17,24,16,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33
+juizes Jz|36,23,31,24,32,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25
+rute Rt|22,23,18,22
+i-samuel 1Sm|28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,43,15,23,28,23,44,25,12,25,11,30,13
+ii-samuel 2Sm|27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,32,44,26,22,51,39,25
+i-reis 1Rs|53,46,28,20,32,38,51,66,28,29,42,33,34,31,34,34,24,46,21,43,29,54
+ii-reis 2Rs|18,25,27,44,27,33,20,29,37,36,20,21,25,29,38,20,41,37,37,21,26,20,37,20,30
+i-cronicas 1Cr|54,55,24,43,41,66,40,40,44,14,46,40,14,17,29,43,27,17,19,8,30,19,32,32,31,32,34,21,30
+ii-cronicas 2Cr|18,17,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23
+esdras Esd|11,70,13,24,17,22,28,36,15,44
+neemias Ne|11,20,38,17,19,19,73,18,37,40,36,47,31
+tobias Tb|25,22,25,23,28,22,20,24,12,13,21,22,23,17
+judite Jt|12,18,15,17,29,21,25,34,18,20,21,20,30,17,15,27
+ester Est|22,23,15,17,14,14,10,17,32,13,12,6,18,19,19,24
+i-macabeus 1Mc|64,70,60,61,68,63,50,32,73,89,74,54,54,49,41,24
+ii-macabeus 2Mc|36,32,40,50,27,31,42,36,29,38,38,46,26,46,39
+jo Jó|22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,33,25,17
+salmos Sl|6,11,9,9,13,11,18,10,39,7,9,6,7,5,11,15,51,15,10,14,31,6,10,22,12,14,9,11,13,25,11,22,23,28,13,40,23,14,18,14,12,5,27,18,12,10,15,21,23,21,11,7,9,24,14,12,12,18,14,9,13,12,11,14,20,8,36,37,6,24,20,28,23,11,13,21,72,13,20,17,8,19,13,14,17,7,19,53,17,16,16,5,23,11,13,12,9,9,5,8,29,22,35,45,48,43,14,31,7,10,10,9,26,9,10,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,14,10,8,12,15,21,10,11,9,14,9,5
+proverbios Pr|33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31
+eclesiastes Ecl|18,25,22,17,19,12,29,17,18,20,10,14
+cantico-dos-canticos Ct|17,17,11,16,16,12,14,14
+sabedoria Sb|16,24,19,20,23,25,30,21,18,21,26,27,19,31,19,29,20,25,22
+eclesiastico Eclo|40,23,34,36,18,37,40,22,25,34,36,19,32,27,22,31,31,33,28,33,31,33,38,47,36,28,33,30,35,27,42,28,33,31,26,28,35,39,41,32,28,26,37,27,31,23,31,28,19,31,38
+isaias Is|31,22,26,6,30,13,24,23,20,34,16,6,22,32,9,14,14,7,24,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,20,14,21,22,11,12,18,12,25,24
+jeremias Jr|19,37,25,31,31,30,34,23,25,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,63,34
+lamentacoes Lm|22,22,66,22,22
+baruc Br|22,35,38,37,9,72
+ezequiel Ez|28,10,27,17,17,14,27,18,11,22,25,27,23,23,8,63,24,32,14,44,37,31,49,27,16,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35
+daniel Dn|21,49,100,34,30,29,28,27,27,22,45,13,64,42
+oseias Os|9,25,5,19,15,11,16,14,17,15,11,15,16,9
+joel Jl|20,27,5,21
+amos Am|15,16,15,13,27,14,17,14,15
+abdias Ab|21
+jonas Jn|16,11,10,11
+miqueias Mq|16,13,12,14,14,16,20
+naum Na|14,14,19
+habacuc Hab|17,20,19
+sofonias Sf|18,15,20
+ageu Ag|15,23
+zacarias Zc|17,17,10,14,11,15,14,23,17,12,17,14,9,21
+malaquias Ml|14,17,24
+sao-mateus Mt|25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20
+sao-marcos Mc|45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20
+sao-lucas Lc|80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53
+sao-joao Jo|51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25
+atos-dos-apostolos At|26,47,26,37,42,15,60,40,43,48,30,25,52,28,40,40,34,28,41,38,40,30,35,27,27,32,44,31
+romanos Rm|32,29,31,25,21,23,26,39,33,21,36,21,14,23,33,27
+i-corintios 1Cor|31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,25
+ii-corintios 2Cor|24,17,18,18,21,18,16,24,15,18,33,21,13
+galatas Gl|23,21,29,31,26,18
+efesios Ef|23,22,21,32,33,24
+filipenses Fl|30,30,21,23
+colossenses Cl|29,23,25,18
+i-tessalonicenses 1Ts|10,20,13,18,28
+ii-tessalonicenses 2Ts|12,16,18
+i-timoteo 1Tm|20,15,16,16,25,21
+ii-timoteo 2Tm|18,26,17,22
+tito Tt|16,15,15
+filemon Fm|25
+hebreus Hb|14,18,19,16,14,20,28,13,28,39,40,28,25
+sao-tiago Tg|27,26,18,17,20
+i-sao-pedro 1Pd|24,25,22,19,14
+ii-sao-pedro 2Pd|21,22,18
+i-sao-joao 1Jo|10,29,24,21,21
+ii-sao-joao 2Jo|13
+iii-sao-joao 3Jo|15
+sao-judas Jd|25
+apocalipse Ap|20,29,22,11,14,17,16,13,21,11,19,18,18,20,8,21,18,24,21,15,27,21
+</script>
 <script type="text/plain" id="figs">
 sao-marcos|1-3|062|Jesus cura os doentes
 sao-marcos|4|064|Jesus acalma a tempestade
@@ -538,6 +614,9 @@ apocalipse|6-18|100|O cavaleiro da visão de João
 </script>
 <script>{
 const $=i=>document.getElementById(i),E=[],B=[],D=[],ix={},CAPA=['068','007','037','093','044','054','031','063'];
+const O=$('vers').textContent.trim().split('\n').map(l=>{const [a,b]=l.split('|'),[s,g]=a.split(' ');return{s,g,v:b.split(',').map(Number)}}),OI=Object.fromEntries(O.map((o,i)=>[o.s,i]));
+/* Numero do salmo nas edicoes que seguem o hebraico */
+const HEB=n=>n==9?'9 e 10':n==113?'114 e 115':n==114||n==115?'116':n==146||n==147?'147':n>9&&n<146?String(n+1):'';
 const Y={'001':15,'007':10,'013':25,'014':35,'016':25,'018':35,'019':30,'022':18,'028':48,'029':22,'035':22,'036':22,'037':12,'041':12,'044':22,'045':18,'047':12,'049':18,'053':12,'058':18,'059':35,'065':30,'066':24,'067':30,'069':25,'070':25,'071':35,'072':30,'074':25,'077':35,'078':35,'079':28,'086':38,'088':30,'091':75,'093':25,'096':25,'097':12,'100':30},pos=i=>`50% ${Y[i]??42}%`;
 const F=$('figs').textContent.trim().split('\n').map(l=>{const [s,r,i,t]=l.split('|'),[a,z]=r.split('-');return{s,a:+a,z:+(z||a),i,t}});
 for(const l of $('dados').textContent.trim().split('\n')){
@@ -599,6 +678,9 @@ $('link').href='https://claude.ai/new?q='+encodeURIComponent(`Explique ${nome(d)
 $('livro').querySelector('summary').textContent='Sobre este livro: '+b.n;$('livro').querySelector('p').textContent=b.t;$('livro').open=d.c==1;
 $('dica').textContent=(g.z>g.a?`${b.n=='Salmos'?'Salmos':'Capítulos'} ${g.a} a ${g.z}: `:'')+g.t;
 $('ler').href=`https://www.bibliacatolica.com.br/biblia-ave-maria/${b.s}/${d.c}/`;$('ler').textContent='Ler '+nome(d);
+{const i=OI[b.s],o=O[i],u=o.v[d.c-1],nm=k=>B.find(x=>x.s==O[k].s).n,nt=i>45;$('pv').textContent=`Na Bíblia de papel: ${o.g} ${b.q==1?'':d.c+','}1-${u}`;
+$('po').textContent=(b.q==1?`Leia o livro todo, do versículo 1 ao ${u}. `:`${b.s=='salmos'?'Salmo':'Capítulo'} ${d.c}, do versículo 1 ao ${u}. `)+`${b.s=='salmos'?'O livro dos Salmos':b.n} fica no ${nt?'Novo':'Antigo'} Testamento`+(i==0?' e é o primeiro livro da Bíblia.':i==72?' e é o último livro da Bíblia.':i==46?' e é o primeiro livro dele, antes de Marcos.':i==45?' e é o último livro dele, depois de Zacarias.':`, depois de ${nm(i-1)} e antes de ${nm(i+1)}.`);
+const h=b.s=='salmos'?HEB(d.c):'';$('pn').textContent=h?`Se a sua edição usa a outra numeração, procure ${/ e /.test(h)?'os Salmos':'o Salmo'} ${h}.`:b.s=='ester'&&d.c>9?'Em algumas edições, este trecho aparece no meio dos outros capítulos, marcado com letras.':b.s=='baruc'&&d.c==6?'Em algumas edições, o título é Carta de Jeremias.':'';$('pn').hidden=!$('pn').textContent}
 $('hf').textContent=(sample||!$('fora').hidden?'4':'3')+'. Terminou?';$('lido').textContent=ok(cur)?'Desmarcar este capítulo':'Já li';
 if(document.activeElement!==$('nota'))$('nota').value=S[d.id]?.note||'';
 const x=get('biblia-exp-'+d.id);if(!ctl){$('resp').hidden=!x;$('resp').textContent=x}
